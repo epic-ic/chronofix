@@ -143,3 +143,40 @@ test_that("can get default spinner", {
     expect_equal(chronofix_spinner(as.Date("2025-12-05")), "dots")
   })
 })
+
+
+test_that("can fail progress bar nicely", {
+  withr::local_options(chronofix.progress = TRUE)
+  n_chains <- 4
+  n_steps <- 20
+  pb <- progress_bar(n_chains, n_steps, progress = NULL, show_overall = TRUE)
+  env <- list2env(list(n = 0))
+  f <- function(x) {
+    if (env$n >= 10) {
+      stop("some error")
+    }
+    env$n <- env$n + 1
+  }
+  run_chain <- function(i, progress_update) {
+    for (j in seq_len(n_steps)) {
+      f(1)
+      progress_update(i, j)
+    }
+  }
+  
+  res <- evaluate_promise(
+    tryCatch(
+      with_progress_fail_on_error(
+        pb,
+        lapply(
+          seq_len(4),
+          function(i) {
+            run_chain(i, pb$update)
+          })),
+      error = identity))
+  expect_match(res$messages, "Sampling stopped at 10 steps after", all = FALSE)
+  expect_s3_class(res$result, "simpleError")
+  expect_equal(conditionMessage(res$result), "some error")
+})
+
+
