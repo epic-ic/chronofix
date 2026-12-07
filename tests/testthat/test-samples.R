@@ -17,6 +17,14 @@ test_that("can print samples", {
     "<chronofix_mcmc_samples: 13 parameters x 50 samples x 3 chains>",
     fixed = TRUE, all = FALSE)
   
+  res <- evaluate_promise(withVisible(print(samples$full_chains)))
+  expect_mapequal(res$result, 
+                  list(value = samples$full_chains, visible = FALSE))
+  expect_match(
+    res$messages,
+    "<chronofix_mcmc_samples: 13 parameters x 50 samples x 3 chains>",
+    fixed = TRUE, all = FALSE)
+  
 })
 
 
