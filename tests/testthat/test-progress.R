@@ -81,7 +81,7 @@ test_that("can format fancy", {
   expect_equal(e$n, c(5, 0, 0, 0))
   
   ## with one chain
-  f <- progress_bar_fancy(1, 100, TRUE)$update
+  f <- progress_bar_fancy(1, 100, TRUE, single_chain = TRUE)$update
   id <- environment(f)$id
   e <- environment(f)$e
   
