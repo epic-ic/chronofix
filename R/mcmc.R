@@ -33,8 +33,9 @@ chronofix_mcmc <- function(data,
   
   rng <- initial_rng(control$n_chains)
   
-  runner <- if (control$parallel) runner_callr(control$n_workers) else
-    runner_serial()
+  runner <- if (control$parallel) 
+    runner_callr(control$n_workers, control$progress) else
+    runner_serial(control$progress)
   res <- runner$run(pars, model, control, rng)
   
   samples <- combine_chains(res, data, delay_map)
@@ -72,6 +73,10 @@ chronofix_mcmc <- function(data,
 ##' @param parallel Logical, indicating whether or not to run chains in parallel
 ##'
 ##' @param n_workers Number of workers to use for parallelisation
+##' 
+##' @param progress The type of progress bar to show the progress of chains and
+##'   their MCMC steps. Options are "fancy", "simple" and "none". Defaults to
+##'   "fancy".
 ##'
 ##' @param lower_quantile Lower quantile used for initialisation of true dates
 ##' 
@@ -115,6 +120,7 @@ chronofix_mcmc_control <- function(n_steps = 1000,
                                    n_chains = 1,
                                    parallel = FALSE,
                                    n_workers = 1,
+                                   progress = c("fancy", "simple", "none"),
                                    lower_quantile = 0.01,
                                    upper_quantile = 0.99,
                                    earliest_possible_date = NULL,
@@ -125,6 +131,7 @@ chronofix_mcmc_control <- function(n_steps = 1000,
                                    prob_error_swap = 1) {
   
   validate_mcmc_steps(n_steps, burnin, thinning_factor)
+  progress <- match.arg(progress)
   
   list(n_steps = n_steps,
        burnin = burnin,
@@ -132,6 +139,7 @@ chronofix_mcmc_control <- function(n_steps = 1000,
        n_chains = n_chains,
        parallel = parallel,
        n_workers = n_workers,
+       progress = progress,
        lower_quantile = lower_quantile,
        upper_quantile = upper_quantile,
        earliest_possible_date = earliest_possible_date,

@@ -11,6 +11,7 @@ chronofix_mcmc_control(
   n_chains = 1,
   parallel = FALSE,
   n_workers = 1,
+  progress = c("fancy", "simple", "none"),
   lower_quantile = 0.01,
   upper_quantile = 0.99,
   earliest_possible_date = NULL,
@@ -35,6 +36,10 @@ every\code{thinning_factor}'th step is retained}
 \item{parallel}{Logical, indicating whether or not to run chains in parallel}
 
 \item{n_workers}{Number of workers to use for parallelisation}
+
+\item{progress}{The type of progress bar to show the progress of chains and
+their MCMC steps. Options are "fancy", "simple" and "none". Defaults to
+"fancy".}
 
 \item{lower_quantile}{Lower quantile used for initialisation of true dates}
 
