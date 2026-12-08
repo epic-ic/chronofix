@@ -64,6 +64,35 @@ test_that("Can run mcmc in parallel", {
 })
 
 
+test_that("Can run mcmc with progress bar", {
+  set.seed(1)
+  toy <- toy_data()
+  data <- toy$data$observed_data
+  delay_map <- toy$delay_map
+  
+  hyperparameters <- chronofix_hyperparameters()
+  initial <- chronofix_mcmc_initial()
+  
+  set.seed(1)
+  control <- chronofix_mcmc_control(n_steps = 50, n_chains = 2,
+                                    progress = "fancy")
+  
+  res <- evaluate_promise(
+    chronofix_mcmc(data, delay_map, hyperparameters, initial, control))
+  expect_match(res$messages, "Sampled 100 steps across 2 chains in",
+               all = FALSE)
+  
+  set.seed(1)
+  control <- chronofix_mcmc_control(n_steps = 50, n_chains = 2,
+                                    parallel = TRUE, n_workers = 2,
+                                    progress = "fancy")
+  res <- evaluate_promise(
+    chronofix_mcmc(data, delay_map, hyperparameters, initial, control))
+  expect_match(res$messages, "Sampled 100 steps across 2 chains in",
+               all = FALSE)
+})
+
+
 test_that("Can run mcmc with single group and single delay", {
   set.seed(1)
   toy <- toy_data(single_group = "community-alive")
