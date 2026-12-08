@@ -98,3 +98,16 @@ is_testing <- function() {
 dir_create <- function(path) {
   dir.create(path, FALSE, TRUE)
 }
+
+
+callr_safe_result <- function(rs, grace = 2, dt = 0.1) {
+  for (i in seq(0, grace, by = dt)) {
+    if (!rs$is_alive()) {
+      break
+    }
+    Sys.sleep(dt)
+  }
+  ## Failure here will throw and propagate nicely to the controlling
+  ## process.
+  rs$get_result()
+}

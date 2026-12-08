@@ -253,16 +253,3 @@ chain_manual_path <- function(path, chain_id = NULL, check = TRUE) {
        inputs = path_inputs,
        results = file.path(path, sprintf("results_%d.rds", chain_id)))
 }
-
-
-callr_safe_result <- function(rs, grace = 2, dt = 0.1) {
-  for (i in seq(0, grace, by = dt)) {
-    if (!rs$is_alive()) {
-      break
-    }
-    Sys.sleep(dt)
-  }
-  ## Failure here will throw and propagate nicely to the controlling
-  ## process.
-  rs$get_result()
-}
