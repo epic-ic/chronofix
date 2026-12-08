@@ -1,0 +1,57 @@
+---
+title: "Guide to chronofix"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to monty}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# Overview
+
+```{r setup}
+library(chronofix)
+```
+
+```{r}
+data <- read.csv("example_data.csv")
+head(data)
+```
+
+```{r}
+delay_map <- data.frame(
+    from = c("onset", "onset", "onset",
+             "hospitalisation", "onset", "hospitalisation"),
+    to = c("report", "death", "hospitalisation",
+           "discharge", "hospitalisation", "death"),
+    group = I(list(c("community-alive", "community-dead",
+                     "hospitalised-alive", "hospitalised-dead"),
+                   "community-dead", "hospitalised-alive", "hospitalised-alive",
+                   "hospitalised-dead", "hospitalised-dead")),
+    distribution = c("gamma", "gamma", "gamma", "gamma",
+                     "log-normal", "log-normal")
+)
+```
+
+
+```{r}
+hyperparameters <- chronofix_hyperparameters()
+initial <- chronofix_mcmc_initial()
+control <- chronofix_mcmc_control(n_steps = 1000, n_chains = 4)
+  
+samples <- chronofix_mcmc(data, delay_map, hyperparameters, initial, control)
+```
+
+```{r}
+samples_df <- posterior::as_draws_df(samples)
+  
+posterior::summarise_draws(samples_df)
+```
+
