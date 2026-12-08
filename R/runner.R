@@ -210,9 +210,6 @@ run_chain_manual <- function(chain_id, path, progress = NULL) {
   inputs <- readRDS(path$inputs)
   
   control <- inputs$control
-  if (chain_id > control$n_chains) {
-    cli::cli_abort("'chain_id' must be an integer in 1..{inputs$n_chains}")
-  }
   
   pb <- progress_bar(control$n_chains, control$n_steps, progress,
                      show_overall = FALSE, single_chain = TRUE)
