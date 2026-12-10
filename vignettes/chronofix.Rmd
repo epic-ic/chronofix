@@ -24,7 +24,7 @@ We illustrate `chronofix` using some example line list data simulated with epide
 
 ```{r}
 data <- read.csv("example_data.csv")
-head(data)
+head(data, 10)
 ```
 
 # Preparing the data
@@ -97,7 +97,7 @@ In this case, the setup is simplified. We illustrate this using new example line
 
 ```{r}
 data <- read.csv("example_data_no_groups.csv")
-head(data)
+head(data, 10)
 ```
 
 Likewise the delay map does not have a group column either.
