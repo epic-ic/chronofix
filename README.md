@@ -9,7 +9,15 @@
 
 ## Installation
 
-You can install from GitHub with `remotes`:
+Please install from our [r-universe](https://epic-ic.r-universe.dev/):
+
+```r
+install.packages(
+  "chronofix",
+  repos = c("https://epic-ic.r-universe.dev", "https://cloud.r-project.org"))
+```
+
+If you prefer, you can install from GitHub with `remotes`:
 
 ```r
 remotes::install_github("epic-ic/chronofix", upgrade = FALSE)
