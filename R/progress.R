@@ -161,5 +161,5 @@ with_progress_fail_on_error <- function(progress, code) {
 chronofix_spinner <- function(date = Sys.Date()) {
   getOption(
     "cli.spinner",
-    if (format(date, "%m") == "12") "christmas" else "dots12")
+    if (format(date, "%m") == "12") "christmas" else "clock")
 }
