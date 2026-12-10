@@ -1,5 +1,7 @@
 set.seed(1)
 
+## Setup and generate the main vignette data
+
 group_names <- c("community-alive", "community-dead",
                  "hospitalised-alive", "hospitalised-dead")
 
@@ -16,8 +18,8 @@ delay_info <- data.frame(
     group_names[4],   ## hospitalised-dead
     group_names[4]    ## hospitalised-dead
   )),
-  distribution = c("gamma", "gamma", "gamma", "gamma",
-                   "log-normal", "log-normal")
+  distribution = c("gamma", "gamma", "gamma", "log-normal",
+                   "gamma", "log-normal")
 )
 
 # Define the delay parameters data frame
@@ -30,6 +32,8 @@ error_params <- list(prop_missing_data = 0.2, prob_error = 0.05)
 date_range <- as.integer(as.Date(c("2025-01-01", "2025-12-31")))
 format <- "%Y-%m-%d"
 
+
+
 sim_data <- chronofix_simulate_data(
   n_per_group = n_per_group,
   group_names = group_names,
@@ -41,4 +45,44 @@ sim_data <- chronofix_simulate_data(
 
 data <- sim_data$observed_data
 
+## randomly reorder
+k <- sample(seq_len(sum(n_per_group)), 40)
+data <- data[k, ]
+data$id <- seq_len(sum(n_per_group))
+
 write.csv(data, "vignettes/example_data.csv", row.names = FALSE)
+
+
+## Setup and generate the single group (hospitalised-alive) vignette data
+
+delay_info_single <- data.frame(
+  from = c("onset", "onset", "hospitalisation"),
+  to = c("report", "hospitalisation", "discharge"),
+  group = "community-alive",
+  distribution = c("gamma", "gamma", "log-normal")
+)
+
+# Define the delay parameters data frame
+delay_info_single$mean <- c(10, 7, 20)
+delay_info_single$cv <- c(0.3, 0.2, 0.5)
+
+# Define other parameters
+n_per_group <- 40
+error_params <- list(prop_missing_data = 0.2, prob_error = 0.05)
+date_range <- as.integer(as.Date(c("2025-01-01", "2025-12-31")))
+format <- "%Y-%m-%d"
+
+sim_data_single <- chronofix_simulate_data(
+  n_per_group = n_per_group,
+  group_names = "community-alive",
+  delay_info = delay_info_single,
+  error_params = error_params,
+  date_range = date_range,
+  format = format
+)
+
+data_single <- sim_data_single$observed_data
+data_single$group <- NULL
+
+write.csv(data_single, 
+          "vignettes/example_data_no_groups.csv", row.names = FALSE)
