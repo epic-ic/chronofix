@@ -18,3 +18,15 @@ test_that("can convert from integers to dates", {
     array(as.Date(c("1970-02-09", "1970-03-01", "1970-03-21", "1970-04-10")),
           c(2, 2)))
 })
+
+
+test_that("can poll for callr result", {
+  skip_if_not_installed("mockery")
+  rs <- list(is_alive = mockery::mock(TRUE, TRUE, FALSE),
+             get_result = mockery::mock(1))
+  expect_equal(
+    callr_safe_result(rs, 1, 0.001),
+    1)
+  mockery::expect_called(rs$is_alive, 3)
+  mockery::expect_called(rs$get_result, 1)
+})

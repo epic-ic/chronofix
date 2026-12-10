@@ -11,6 +11,7 @@ chronofix_mcmc_control(
   n_chains = 1,
   parallel = FALSE,
   n_workers = 1,
+  progress = NULL,
   lower_quantile = 0.01,
   upper_quantile = 0.99,
   earliest_possible_date = NULL,
@@ -35,6 +36,16 @@ every\code{thinning_factor}'th step is retained}
 \item{parallel}{Logical, indicating whether or not to run chains in parallel}
 
 \item{n_workers}{Number of workers to use for parallelisation}
+
+\item{progress}{Optional logical, indicating if we should print a
+progress bar while running.  If \code{NULL}, we use the value of the
+option \code{chronofix.progress} if set, otherwise we show the progress
+bar (as it is typically wanted).  Alternatively, you can provide
+a string indicating the progress bar type.  Options are \code{fancy}
+(equivalent to \code{TRUE}), \code{none} (equivalent to \code{FALSE}) and
+\code{simple} (a very simple text-mode progress indicator designed to
+play nicely with logging; it does not use special codes to clear
+the line).}
 
 \item{lower_quantile}{Lower quantile used for initialisation of true dates}
 
