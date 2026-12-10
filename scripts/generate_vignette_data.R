@@ -10,7 +10,7 @@ delay_info <- data.frame(
          "discharge", "hospitalisation", "death"),
   group = I(list(
     group_names,      ## all groups
-    group_names[2],   ## comunity-dead
+    group_names[2],   ## community-dead
     group_names[3],   ## hospitalised-alive
     group_names[3],   ## hospitalised-alive
     group_names[4],   ## hospitalised-dead
