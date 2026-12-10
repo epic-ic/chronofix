@@ -22,7 +22,6 @@ Imports:
     generics,
     ggplot2,
     igraph,
-    knitr,
     mockery,
     monty (>= 0.4.0),
     openxlsx,
@@ -36,6 +35,7 @@ Imports:
     withr
 Suggests:
     coda,
+    knitr,
     posterior
 Config/testthat/edition: 3
 Remotes: mrc-ide/monty
