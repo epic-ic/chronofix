@@ -146,7 +146,7 @@ test_that("can parse messages produced by simple progress bar", {
 test_that("can get default spinner", {
   withr::with_options(list(cli.spinner = NULL), {
     expect_equal(chronofix_spinner(), chronofix_spinner(Sys.Date()))
-    expect_equal(chronofix_spinner(as.Date("2025-03-01")), "dots12")
+    expect_equal(chronofix_spinner(as.Date("2025-03-01")), "clock")
     expect_equal(chronofix_spinner(as.Date("2025-12-05")), "christmas")
   })
   
