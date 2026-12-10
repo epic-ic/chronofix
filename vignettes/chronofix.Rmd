@@ -2,7 +2,7 @@
 title: "Guide to chronofix"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Introduction to monty}
+  %\VignetteIndexEntry{Guide to chronofix}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -23,6 +23,12 @@ library(chronofix)
 ```{r}
 data <- read.csv("example_data.csv")
 head(data)
+```
+
+# The delay map
+
+```{r, echo=FALSE, out.width="90%"}
+knitr::include_graphics("./figs/Four_pathways.pdf")
 ```
 
 ```{r}
