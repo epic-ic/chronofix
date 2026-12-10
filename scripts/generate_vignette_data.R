@@ -32,8 +32,6 @@ error_params <- list(prop_missing_data = 0.2, prob_error = 0.05)
 date_range <- as.integer(as.Date(c("2025-01-01", "2025-12-31")))
 format <- "%Y-%m-%d"
 
-
-
 sim_data <- chronofix_simulate_data(
   n_per_group = n_per_group,
   group_names = group_names,
