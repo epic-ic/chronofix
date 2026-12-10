@@ -17,6 +17,14 @@ test_that("can print samples", {
     "<chronofix_mcmc_samples: 13 parameters x 50 samples x 3 chains>",
     fixed = TRUE, all = FALSE)
   
+  res <- evaluate_promise(withVisible(print(samples$full_chains)))
+  expect_mapequal(res$result, 
+                  list(value = samples$full_chains, visible = FALSE))
+  expect_match(
+    res$messages,
+    "<chronofix_mcmc_samples: 13 parameters x 50 samples x 3 chains>",
+    fixed = TRUE, all = FALSE)
+  
 })
 
 
@@ -43,6 +51,19 @@ test_that("can convert to posterior draws types", {
   expect_equal(dimnames(samples_arr),
                list(iteration = NULL, chain = NULL,
                     variable = rownames(samples$pars)))
+  
+  
+  full_chains_df <- posterior::as_draws_df(samples$full_chains)
+  expect_s3_class(full_chains_df, "draws_df")
+  expect_setequal(names(full_chains_df), 
+                  c(rownames(samples$full_chains$pars), 
+                    ".iteration", ".chain", ".draw"))
+  
+  full_chains_arr <- posterior::as_draws_array(samples$full_chains)
+  expect_s3_class(full_chains_arr, "draws_array")
+  expect_equal(dimnames(full_chains_arr),
+               list(iteration = NULL, chain = NULL,
+                    variable = rownames(samples$full_chains$pars)))
 })
 
 
@@ -63,4 +84,10 @@ test_that("can convert to coda type", {
   expect_s3_class(samples_coda, "mcmc.list")
   expect_length(samples_coda, 3)
   expect_s3_class(samples_coda[[1]], "mcmc")
+  
+  
+  full_chains_coda <- coda::as.mcmc.list(samples$full_chains)
+  expect_s3_class(full_chains_coda, "mcmc.list")
+  expect_length(full_chains_coda, 3)
+  expect_s3_class(full_chains_coda[[1]], "mcmc")
 })

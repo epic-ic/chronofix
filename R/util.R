@@ -20,11 +20,6 @@ data_frame_to_array <- function(df) {
 }
 
 
-`%||%` <- function(x, y) {
-  if (is.null(x)) y else x
-}
-
-
 squote <- function(x) {
   sprintf("'%s'", x)
 }
@@ -64,6 +59,10 @@ vnapply <- function(...) {
   vapply(..., FUN.VALUE = 1)
 }
 
+vcapply <- function(...) {
+  vapply(..., FUN.VALUE = "")
+}
+
 suggested_package_status <- function(pkg) {
   status <- ifelse(pkg %in% loadedNamespaces(), "loaded", "missing")
   i <- status == "missing"
@@ -80,4 +79,35 @@ set_names <- function(x, nms) {
   }
   names(x) <- nms
   x
+}
+
+
+get_r_rng_state <- function() {
+  if (exists(".Random.seed", globalenv(), inherits = FALSE)) {
+    get(".Random.seed", globalenv(), inherits = FALSE)
+  } else {
+    NULL
+  }
+}
+
+
+is_testing <- function() {
+  identical(Sys.getenv("TESTTHAT"), "true")
+}
+
+dir_create <- function(path) {
+  dir.create(path, FALSE, TRUE)
+}
+
+
+callr_safe_result <- function(rs, grace = 2, dt = 0.1) {
+  for (i in seq(0, grace, by = dt)) {
+    if (!rs$is_alive()) {
+      break
+    }
+    Sys.sleep(dt)
+  }
+  ## Failure here will throw and propagate nicely to the controlling
+  ## process.
+  rs$get_result()
 }
