@@ -36,7 +36,8 @@ Imports:
 Suggests:
     coda,
     knitr,
-    posterior
+    posterior,
+    rmarkdown
 Config/testthat/edition: 3
 Remotes: mrc-ide/monty
 VignetteBuilder: knitr
