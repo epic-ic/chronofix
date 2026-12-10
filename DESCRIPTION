@@ -22,6 +22,7 @@ Imports:
     generics,
     ggplot2,
     igraph,
+    knitr,
     mockery,
     monty (>= 0.4.0),
     openxlsx,
