@@ -12,6 +12,7 @@ chronofix_mcmc_control(
   n_chains = 1,
   parallel = FALSE,
   n_workers = 1,
+  progress = NULL,
   lower_quantile = 0.01,
   upper_quantile = 0.99,
   earliest_possible_date = NULL,
@@ -50,6 +51,17 @@ chronofix_mcmc_control(
 - n_workers:
 
   Number of workers to use for parallelisation
+
+- progress:
+
+  Optional logical, indicating if we should print a progress bar while
+  running. If `NULL`, we use the value of the option
+  `chronofix.progress` if set, otherwise we show the progress bar (as it
+  is typically wanted). Alternatively, you can provide a string
+  indicating the progress bar type. Options are `fancy` (equivalent to
+  `TRUE`), `none` (equivalent to `FALSE`) and `simple` (a very simple
+  text-mode progress indicator designed to play nicely with logging; it
+  does not use special codes to clear the line).
 
 - lower_quantile:
 

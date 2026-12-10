@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">chronofix</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.20</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,7 @@
 <span>  n_chains <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  parallel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  n_workers <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  progress <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lower_quantile <span class="op">=</span> <span class="fl">0.01</span>,</span>
 <span>  upper_quantile <span class="op">=</span> <span class="fl">0.99</span>,</span>
 <span>  earliest_possible_date <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -83,6 +84,18 @@ every<code>thinning_factor</code>'th step is retained</p></dd>
 
 <dt id="arg-n-workers">n_workers<a class="anchor" aria-label="anchor" href="#arg-n-workers"></a></dt>
 <dd><p>Number of workers to use for parallelisation</p></dd>
+
+
+<dt id="arg-progress">progress<a class="anchor" aria-label="anchor" href="#arg-progress"></a></dt>
+<dd><p>Optional logical, indicating if we should print a
+progress bar while running.  If <code>NULL</code>, we use the value of the
+option <code>chronofix.progress</code> if set, otherwise we show the progress
+bar (as it is typically wanted).  Alternatively, you can provide
+a string indicating the progress bar type.  Options are <code>fancy</code>
+(equivalent to <code>TRUE</code>), <code>none</code> (equivalent to <code>FALSE</code>) and
+<code>simple</code> (a very simple text-mode progress indicator designed to
+play nicely with logging; it does not use special codes to clear
+the line).</p></dd>
 
 
 <dt id="arg-lower-quantile">lower_quantile<a class="anchor" aria-label="anchor" href="#arg-lower-quantile"></a></dt>
