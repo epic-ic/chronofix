@@ -13,6 +13,7 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 URL: https://epic-ic.github.io/chronofix, https://github.com/epic-ic/chronofix
+BugReports: https://github.com/epic-ic/chronofix/issues
 Imports:
     abind,
     callr,
