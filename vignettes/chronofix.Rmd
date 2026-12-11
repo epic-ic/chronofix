@@ -12,6 +12,7 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
+options(width = 100)
 ```
 
 # Overview
@@ -19,6 +20,8 @@ knitr::opts_chunk$set(
 ```{r setup}
 library(chronofix)
 ```
+
+# Example data
 
 We illustrate `chronofix` using some example line list data simulated with epidemiological pathways relevant to an Ebola Virus Disease epidemic. In this line list each individual has a unique identifier `id` and is allocated to a `group` which identifies the pathway for the individual. The remaining columns represent the observed dates for events. Some observed dates may be missing (recorded as `NA`) because either the event is not relevant to the pathway of the group for that individual, or because the date for a relevant event was not recorded.
 
@@ -83,11 +86,26 @@ control <- chronofix_mcmc_control(n_steps = 1000, n_chains = 4)
 samples <- chronofix_mcmc(data, delay_map, hyperparameters, initial, control)
 ```
 
+# Conversion to formats compatible with the `posterior` or `coda` packages
+
+For MCMC diagnostics, we suggest using suitable functions from the `posterior` or `coda` packages. We implement methods to allow conversion of the `$pars` object for these two packages.
+
+For the `posterior` package you can use `posterior::as_draws_df` or `posterior::as_draws_array` to convert to `draws` objects and then use e.g. `posterior::summarise_draws` to provide a table of summary statistics and MCMC diagnostics.
+
 ```{r}
 samples_df <- posterior::as_draws_df(samples)
   
 posterior::summarise_draws(samples_df)
 ```
+
+
+If you prefer to use the `coda` package you can use `coda::as.mcmc.list` to convert to an `mcmc.list` object.
+
+```{r}
+samples_mcmc_list <- coda::as.mcmc.list(samples)
+coda::effectiveSize(samples_mcmc_list)
+```
+
 
 # Models without groups
 
