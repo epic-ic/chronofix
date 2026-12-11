@@ -18,9 +18,7 @@
 ##' @export
 chronofix_summarise_delays <- function(samples) {
   
-  if (!inherits(samples, "chronofix_mcmc_samples")) {
-    cli::cli_abort("Expected 'samples' to be a 'chronofix_mcmc_samples' object")
-  }
+  assert_is(samples, "chronofix_mcmc_samples")
   
   delay_map <- samples$delay_map
   

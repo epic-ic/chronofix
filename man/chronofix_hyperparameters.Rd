@@ -53,7 +53,7 @@ prior distribution for the precision on the log-scale of a
 log-normal-distributed delay}
 }
 \value{
-List of hyperparameters
+A \code{chronofix_hyperparameters} object
 }
 \description{
 Create hyperparameters

@@ -86,7 +86,7 @@ chronofix_model <- function(data, delay_map, hyperparameters, control) {
 ##'   prior distribution for the precision on the log-scale of a
 ##'   log-normal-distributed delay
 ##'
-##' @return List of hyperparameters
+##' @return A `chronofix_hyperparameters` object
 ##'
 ##' @export
 chronofix_hyperparameters <- function(prob_error_shape1 = 1,
@@ -99,16 +99,23 @@ chronofix_hyperparameters <- function(prob_error_shape1 = 1,
                                       log_normal_meanlog_prior_precision = 1,
                                       log_normal_precisionlog_prior_shape = 1,
                                       log_normal_precisionlog_prior_rate = 1) {
-  list(prob_error_shape1 = prob_error_shape1,
-       prob_error_shape2 = prob_error_shape2,
-       gamma_shape_prior_shape = gamma_shape_prior_shape,
-       gamma_shape_prior_rate = gamma_shape_prior_rate,
-       gamma_mean_prior_shape = gamma_mean_prior_shape,
-       gamma_mean_prior_scale = gamma_mean_prior_scale,
-       log_normal_meanlog_prior_mean = log_normal_meanlog_prior_mean,
-       log_normal_meanlog_prior_precision = log_normal_meanlog_prior_precision,
-       log_normal_precisionlog_prior_shape = log_normal_precisionlog_prior_shape,
-       log_normal_precisionlog_prior_rate = log_normal_precisionlog_prior_rate)
+  hyperparameters <-
+    list(prob_error_shape1 = prob_error_shape1,
+         prob_error_shape2 = prob_error_shape2,
+         gamma_shape_prior_shape = gamma_shape_prior_shape,
+         gamma_shape_prior_rate = gamma_shape_prior_rate,
+         gamma_mean_prior_shape = gamma_mean_prior_shape,
+         gamma_mean_prior_scale = gamma_mean_prior_scale,
+         log_normal_meanlog_prior_mean = log_normal_meanlog_prior_mean,
+         log_normal_meanlog_prior_precision = 
+           log_normal_meanlog_prior_precision,
+         log_normal_precisionlog_prior_shape = 
+           log_normal_precisionlog_prior_shape,
+         log_normal_precisionlog_prior_rate = log_normal_precisionlog_prior_rate
+         )
+  
+  class(hyperparameters) <- "chronofix_hyperparameters"
+  hyperparameters
 }
 
 

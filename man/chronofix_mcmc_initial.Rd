@@ -28,7 +28,7 @@ log-scale of log-normal-distributed delays}
 \item{initial_prob_error}{The initial value for the probability of error}
 }
 \value{
-List of initial parameter values
+A \code{chronofix_mcmc_initial} object
 }
 \description{
 Create initial parameter values
