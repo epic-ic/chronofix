@@ -47,7 +47,7 @@ If your line list data conforms to the defaults then it does not need to run thr
 In our example we assume that the events for the individuals in each group are linked by delays as illustrated by the DAGs (directed acylic graphs) in this diagram.
 
 ```{r, echo=FALSE, out.width="90%"}
-knitr::include_graphics("./figs/Four_pathways.pdf")
+knitr::include_graphics("./figs/Four_pathways.png")
 ```
 
 The information about the delays represented by the DAGs is communicated to `chronofix` by a "delay map". This is a data frame where each row indicates a delay to be modelled. The delay map has columns
