@@ -77,13 +77,38 @@ delay_map <- data.frame(
 )
 ```
 
+# Hyperparameters
 
 ```{r, echo = TRUE, message = FALSE}
 hyperparameters <- chronofix_hyperparameters()
+```
+
+# Initial values
+
+```{r, echo = TRUE, message = FALSE}
 initial <- chronofix_mcmc_initial()
+```
+
+# MCMC control
+
+```{r, echo = TRUE, message = FALSE}
 control <- chronofix_mcmc_control(n_steps = 1000, n_chains = 4)
-  
+```
+
+# Running the MCMC
+
+```{r, echo = TRUE, message = FALSE}
 samples <- chronofix_mcmc(data, delay_map, hyperparameters, initial, control)
+```
+
+# Plotting the estimated delay distributions
+
+```{r, echo = TRUE, message = FALSE}
+chronofix_plot_delays(samples, plot_style = "ribbon")
+```
+
+```{r, echo = TRUE, message = FALSE}
+chronofix_plot_delays(samples, plot_style = "spaghetti")
 ```
 
 # Conversion to formats compatible with the `posterior` or `coda` packages
