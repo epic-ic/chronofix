@@ -12,9 +12,7 @@
 ##' @export
 chronofix_summarise_individual <- function(samples, id) {
   
-  if (!inherits(samples, "chronofix_mcmc_samples")) {
-    cli::cli_abort("Expected 'samples' to be a 'chronofix_mcmc_samples' object")
-  }
+  assert_is(samples, "chronofix_mcmc_samples")
   
   id_col <- attr(samples$data, "id")
   group_col <- attr(samples$data, "group")

@@ -1,0 +1,164 @@
+---
+title: "Guide to chronofix"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Guide to chronofix}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+options(width = 100)
+```
+
+# Overview
+
+```{r setup}
+library(chronofix)
+```
+
+# Example data
+
+We illustrate `chronofix` using some example line list data simulated with epidemiological pathways relevant to an Ebola Virus Disease epidemic. In this line list each individual has a unique identifier `id` and is allocated to a `group` which identifies the pathway for the individual. The remaining columns represent the observed dates for events. Some observed dates may be missing (recorded as `NA`) because either the event is not relevant to the pathway of the group for that individual, or because the date for a relevant event was not recorded.
+
+```{r}
+data <- read.csv("example_data.csv")
+head(data, 10)
+```
+
+# Preparing the data
+
+The data can be prepared for use with `chronofix` with the `chronofix_prepare_data` function. This allows users to specify 
+
+* `format` - the date format. The default is "%Y-%m-%d" (e.g. "2015-06-21"). For guidance on formats see `help(strptime)`.
+* `id` - the name of the column to use for unique individual identifiers (defaults to `"id"`)
+* `group` - the name of the group to use for groups (defaults to `"group"`)
+
+```{r}
+data <- chronofix_prepare_data(data, format = "%Y-%m-%d", 
+                               id = "id", group = "group")
+```
+
+If your line list data conforms to the defaults then it does not need to run through this function to be ready for use (it will be checked subsequently that the data are correctly setup for use).
+
+# The delay map
+
+In our example we assume that the events for the individuals in each group are linked by delays as illustrated by the DAGs (directed acylic graphs) in this diagram.
+
+```{r, echo=FALSE, out.width="90%"}
+knitr::include_graphics("./figs/Four_pathways.png")
+```
+
+The information about the delays represented by the DAGs is communicated to `chronofix` by a "delay map". This is a data frame where each row indicates a delay to be modelled. The delay map has columns
+
+* `from` - the name of the event that the delay is from
+* `to` - the name of the event that the delay is to
+* `group` - a list column that indicates the group or groups that the delay is relevant to. A vector of group names in a cell indicates that the delay distribution (and its parameters) are shared between the specified groups.
+* `distribution` - the name of the distribution for the delay. Currently supported options are `"gamma"` or `"log-normal"`.
+
+For our example here we construct a delay map based on the DAGs. We will assume that the onset-to-report delay distribution is shared across all groups, while onset-to-hospitalisation has different distributions for the "hospitalised-alive" and "hospitalised-dead" groups. We additionally assume that all delays are gamma-distributed, except for hospitalisation-to-death and hospitalisation-to-discharge which are both assumed to be log-normally-distributed.
+
+```{r}
+delay_map <- data.frame(
+    from = c("onset", "onset", "onset",
+             "hospitalisation", "onset", "hospitalisation"),
+    to = c("report", "death", "hospitalisation",
+           "discharge", "hospitalisation", "death"),
+    group = I(list(c("community-alive", "community-dead",
+                     "hospitalised-alive", "hospitalised-dead"),
+                   "community-dead", "hospitalised-alive", "hospitalised-alive",
+                   "hospitalised-dead", "hospitalised-dead")),
+    distribution = c("gamma", "gamma", "gamma", "log-normal",
+                     "gamma", "log-normal")
+)
+```
+
+# Hyperparameters
+
+```{r, echo = TRUE, message = FALSE}
+hyperparameters <- chronofix_hyperparameters()
+```
+
+# Initial values
+
+```{r, echo = TRUE, message = FALSE}
+initial <- chronofix_mcmc_initial()
+```
+
+# MCMC control
+
+```{r, echo = TRUE, message = FALSE}
+control <- chronofix_mcmc_control(n_steps = 1000, n_chains = 4)
+```
+
+# Running the MCMC
+
+```{r, echo = TRUE, message = FALSE}
+samples <- chronofix_mcmc(data, delay_map, hyperparameters, initial, control)
+```
+
+# Plotting the estimated delay distributions
+
+```{r, echo = TRUE, message = FALSE}
+chronofix_plot_delays(samples, plot_style = "ribbon")
+```
+
+```{r, echo = TRUE, message = FALSE}
+chronofix_plot_delays(samples, plot_style = "spaghetti")
+```
+
+# Conversion to formats compatible with the `posterior` or `coda` packages
+
+For MCMC diagnostics, we suggest using suitable functions from the `posterior` or `coda` packages. We implement methods to allow conversion of the `$pars` object for these two packages.
+
+For the `posterior` package you can use `posterior::as_draws_df` or `posterior::as_draws_array` to convert to `draws` objects and then use e.g. `posterior::summarise_draws` to provide a table of summary statistics and MCMC diagnostics.
+
+```{r}
+samples_df <- posterior::as_draws_df(samples)
+  
+posterior::summarise_draws(samples_df)
+```
+
+
+If you prefer to use the `coda` package you can use `coda::as.mcmc.list` to convert to an `mcmc.list` object.
+
+```{r}
+samples_mcmc_list <- coda::as.mcmc.list(samples)
+coda::effectiveSize(samples_mcmc_list)
+```
+
+
+# Models without groups
+
+It is possible that your line list data does not have groups, such that for all individuals the same events are expected to occur and the same DAG defines the modelled delays between the events.
+
+In this case, the setup is simplified. We illustrate this using new example line list data, where essentially all individuals have the same events and DAG as the "community-alive" group above. Note that the `data` does not have a `group` column.
+
+```{r}
+data <- read.csv("example_data_no_groups.csv")
+head(data, 10)
+```
+
+Likewise the delay map does not have a group column either.
+
+```{r}
+delay_map <- data.frame(
+  from = c("onset", "onset", "hospitalisation"),
+  to = c("report", "hospitalisation", "discharge"),
+  distribution = c("gamma", "gamma", "log-normal")
+)
+```
+
+Otherwise there is no difference in the setup resulting from the lack of groups in the line list data.
+
+```{r, echo = TRUE, message = FALSE}
+hyperparameters <- chronofix_hyperparameters()
+initial <- chronofix_mcmc_initial()
+control <- chronofix_mcmc_control(n_steps = 1000, n_chains = 4)
+  
+samples <- chronofix_mcmc(data, delay_map, hyperparameters, initial, control)
+```

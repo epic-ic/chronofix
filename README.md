@@ -1,3 +1,29 @@
-# chronofix
+# chronofix <a href="https://github.com/epic-ic/chronofix"><img src="man/figures/hex-chronofix.png" align="right" width="150" style="padding: 20px;"></a>
 
-<a href="https://github.com/mrc-ide/chronofix"><img src="man/figures/hex-chronofix.png" align="right" width="150" style="padding: 20px;"></a>
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/epic-ic/chronofix/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/epic-ic/chronofix/actions/workflows/R-CMD-check.yaml)
+[![codecov.io](https://codecov.io/github/epic-ic/chronofix/coverage.svg?branch=main)](https://codecov.io/github/epic-ic/chronofix?branch=main)
+<!-- badges: end -->
+
+`chronofix` is a tool for joint estimation of multiple (epidemiological) delays from line list data, while identifying erroneous dates and inferring missing or erroneous dates, under a Bayesian framework.
+
+## Installation
+
+Please install from our [r-universe](https://epic-ic.r-universe.dev/):
+
+```r
+install.packages(
+  "chronofix",
+  repos = c("https://epic-ic.r-universe.dev", "https://cloud.r-project.org"))
+```
+
+If you prefer, you can install from GitHub with `remotes`:
+
+```r
+remotes::install_github("epic-ic/chronofix", upgrade = FALSE)
+```
+
+## License
+
+MIT © Imperial College of Science, Technology and Medicine
+
