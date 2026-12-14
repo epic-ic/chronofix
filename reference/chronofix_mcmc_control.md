@@ -17,10 +17,7 @@ chronofix_mcmc_control(
   upper_quantile = 0.99,
   earliest_possible_date = NULL,
   latest_possible_date = NULL,
-  date_buffer = 30,
-  prob_update_estimated_dates = 1,
-  prob_update_error_indicators = 1,
-  prob_error_swap = 1
+  date_buffer = 30
 )
 ```
 
@@ -93,23 +90,6 @@ chronofix_mcmc_control(
   `date_buffer` days before the earliest date in the data. Similarly, if
   `latest_possible_date` is not specified then the latest possible date
   will be taken as `date_buffer` days after the latest date in the data.
-
-- prob_update_estimated_dates:
-
-  The probability of proposing an update to each estimated date at each
-  iteration in the MCMC
-
-- prob_update_error_indicators:
-
-  The probability of proposing an update to each error indicator (with
-  the corresponding estimated date updated accordingly) at each
-  iteration in the MCMC
-
-- prob_error_swap:
-
-  The probability of proposing to swap all errors to non-errors and vice
-  versa (excluding missing dates) for individuals with at least one
-  error and non-error at each iteration in the MCMC
 
 ## Value
 
