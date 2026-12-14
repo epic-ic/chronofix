@@ -71,9 +71,9 @@ chronofix_mcmc <- function(data,
   
 }
 
-##' Create control parameters
+##' Setup control parameters for use with [chronofix_mcmc]
 ##'
-##' @title Create control parameters
+##' @title Setup control parameters
 ##'
 ##' @param n_steps The number of steps to run in each MCMC chain
 ##' 
@@ -87,7 +87,10 @@ chronofix_mcmc <- function(data,
 ##' 
 ##' @param parallel Logical, indicating whether or not to run chains in parallel
 ##'
-##' @param n_workers Number of workers to use for parallelisation
+##' @param n_workers Number of workers to use for parallelisation when 
+##'   `parallel = TRUE`. Ideally should be a divisor of `n_chains` (optimally 
+##'   it should be equal to `n_chains`), but should not be more than the number
+##'   of cores available on your computer.
 ##' 
 ##' @param progress Optional logical, indicating if we should print a
 ##'   progress bar while running.  If `NULL`, we use the value of the
@@ -98,7 +101,6 @@ chronofix_mcmc <- function(data,
 ##'   `simple` (a very simple text-mode progress indicator designed to
 ##'   play nicely with logging; it does not use special codes to clear
 ##'   the line).
-##'
 ##'
 ##' @param lower_quantile Lower quantile used for initialisation of true dates
 ##' 
@@ -191,9 +193,9 @@ validate_mcmc_steps <- function(n_steps, burnin, thinning_factor,
   }
 }
 
-##' Create initial parameter values
+##' Setup initial parameter values for use with [chronofix_mcmc]
 ##'
-##' @title Create initial parameter values
+##' @title Setup initial parameter values
 ##'
 ##' @param initial_delay_shape The initial value for the shape parameter of
 ##'   gamma-distributed delays

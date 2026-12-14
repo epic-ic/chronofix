@@ -48,9 +48,9 @@ chronofix_model <- function(data, delay_map, hyperparameters, control) {
 }
 
 
-##' Create hyperparameters
+##' Setup hyperparameters
 ##'
-##' @title Create hyperparameters
+##' @title Setup hyperparameters for use with [chronofix_mcmc]
 ##'
 ##' @param prob_error_shape1 The first shape parameter of the beta prior
 ##'   distribution for the probability of error

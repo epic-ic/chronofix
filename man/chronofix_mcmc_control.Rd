@@ -2,7 +2,7 @@
 % Please edit documentation in R/mcmc.R
 \name{chronofix_mcmc_control}
 \alias{chronofix_mcmc_control}
-\title{Create control parameters}
+\title{Setup control parameters}
 \usage{
 chronofix_mcmc_control(
   n_steps = 1000,
@@ -84,5 +84,5 @@ least one error and non-error at each iteration in the MCMC}
 List of control parameters
 }
 \description{
-Create control parameters
+Setup control parameters for use with \link{chronofix_mcmc}
 }
