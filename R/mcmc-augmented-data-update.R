@@ -142,10 +142,7 @@ update_error_indicators1 <- function(date, i_group, augmented_data,
   
   group_size <- length(i_group)
   
-  ## we check if error indicator is non-NA (so date is non-missing)
-  ## if FALSE, no update
-  ## if TRUE, update with probability prob_update_error_indicators
-  
+  ## we check which error indicators are non-NA (so date is non-missing)
   update <- !is.na(augmented_data$error_indicators[i_group, date])
   i_update <- i_group[update]
   if (length(i_update) == 0) {
@@ -464,10 +461,8 @@ swap_error_indicators <- function(i_group, augmented_data, observed_dates,
   group_size <- length(i_group)
   event_order <- group_info$event_order
   
-  ## we check if individual has mixed errors (at least one error and non-error)
-  ## if FALSE, no update
-  ## if TRUE, update with probability prob_error_swap
-  
+  ## we check which individuals have mixed errors
+  ## (at least one error and non-error)
   update <- 
     vapply(i_group, 
            function (i) has_mixed_errors(augmented_data$error_indicators[i, ]),
