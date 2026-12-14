@@ -53,6 +53,8 @@ write.csv(data, "vignettes/example_data.csv", row.names = FALSE)
 
 ## Setup and generate the single group (hospitalised-alive) vignette data
 
+set.seed(1)
+
 delay_info_single <- data.frame(
   from = c("onset", "onset", "hospitalisation"),
   to = c("report", "hospitalisation", "discharge"),
