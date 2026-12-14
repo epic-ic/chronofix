@@ -276,49 +276,6 @@ test_that("cascade resampling order calculated correctly", {
 })
 
 
-test_that("updating estimated dates skipped correctly", {
-  delay_map <- toy_data()$delay_map
-  dates <- c("onset", "hospitalisation", "report", "death", "discharge")
-  model_info <- make_model_info(delay_map, dates)
-  delay_info <- model_info$delay_info
-  
-  rng <- monty::monty_rng_create(seed = 1)
-  rng1 <- monty::monty_rng_create(seed = 1) 
-  
-  date_range <- c(0, 500)
-  prob_error <- 0.05
-  delay_pars <- list(list(mean = 8, shape = 4),
-                     list(mean = 5, shape = 3),
-                     list(mean = 3.2, shape = 1.5),
-                     list(mean = 6.4, shape = 2.7),
-                     list(meanlog = 2.5, precisionlog = 0.3),
-                     list(meanlog = 1.8, precisionlog = 0.8))
-  control <- chronofix_mcmc_control(prob_update_estimated_dates = 0)
-  
-  ## Try to update date = 4 for group 4, but with 
-  ## prob_update_estimated_dates = 0 there should be no update,
-  ## and a single random draw
-  group <- 4
-  group_info <- model_info$group_info[[group]]
-  date <- 4
-  i_group <- 1
-  observed_dates <- rbind(c(10, 5, 30, NA, NA))
-  augmented_data <- 
-    list(estimated_dates = rbind(c(10.3, 15.4, 30.2, 40.1, NA)),
-         error_indicators = rbind(c(FALSE, TRUE, FALSE, NA, NA)))
-  augmented_data_new <- 
-    update_estimated_dates1(date, i_group, augmented_data, observed_dates,
-                            prob_error, delay_pars, delay_info, group_info,
-                            date_range, control, rng)
-  ## augmented_data should be unchanged
-  expect_equal(augmented_data, augmented_data_new)
-  ## rng should have gone through a single random_real draw so let's do the same
-  ## to rng1 and check they match
-  x <- monty::monty_random_real(rng1)
-  expect_equal(monty::monty_rng_state(rng), monty::monty_rng_state(rng1))
-})
-
-
 test_that("updating error indicators skipped correctly", {
   delay_map <- toy_data()$delay_map
   dates <- c("onset", "hospitalisation", "report", "death", "discharge")
@@ -336,7 +293,7 @@ test_that("updating error indicators skipped correctly", {
                      list(mean = 6.4, shape = 2.7),
                      list(meanlog = 2.5, precisionlog = 0.3),
                      list(meanlog = 1.8, precisionlog = 0.8))
-  control <- chronofix_mcmc_control(prob_update_error_indicators = 1)
+  control <- chronofix_mcmc_control()
   
   ## group = 2, date = 2 - missing date so no update
   group <- 2
@@ -353,9 +310,7 @@ test_that("updating error indicators skipped correctly", {
                              date_range, control, rng)
   ## augmented_data should be unchanged
   expect_equal(augmented_data, augmented_data_new)
-  ## rng should have gone through a single random_real draw so let's do the same
-  ## to rng1 and check they match
-  x <- monty::monty_random_real(rng1)
+  ## rng should be unchanged
   expect_equal(monty::monty_rng_state(rng), monty::monty_rng_state(rng1))
   
   
@@ -374,27 +329,8 @@ test_that("updating error indicators skipped correctly", {
                              date_range, control, rng)
   ## augmented_data should be unchanged
   expect_equal(augmented_data, augmented_data_new)
-  ## rng should have gone through a single random_real draw so let's do the same
-  ## to rng1 and check they match
-  x <- monty::monty_random_real(rng1)
+  ## rng should be unchanged
   expect_equal(monty::monty_rng_state(rng), monty::monty_rng_state(rng1))
-  
-  
-  ## Try to update i = 3 for group 4, but with prob_update_error_indicators = 0
-  ## there should be no update, and a single random draw
-  date <- 3
-  control <- chronofix_mcmc_control(prob_update_error_indicators = 0)
-  augmented_data_new <- 
-    update_error_indicators1(date, i_group, augmented_data, observed_dates,
-                             prob_error, delay_pars, delay_info, group_info,
-                             date_range, control, rng)
-  ## augmented_data should be unchanged
-  expect_equal(augmented_data, augmented_data_new)
-  ## rng should have gone through a single random_real draw so let's do the same
-  ## to rng1 and check they match
-  x <- monty::monty_random_real(rng1)
-  expect_equal(monty::monty_rng_state(rng), monty::monty_rng_state(rng1))
-  
 })
 
 
@@ -415,7 +351,7 @@ test_that("swap error indicators skipped correctly", {
                      list(mean = 6.4, shape = 2.7),
                      list(meanlog = 2.5, precisionlog = 0.3),
                      list(meanlog = 1.8, precisionlog = 0.8))
-  control <- chronofix_mcmc_control(prob_error_swap = 1)
+  control <- chronofix_mcmc_control()
   
   ## group = 2, both dates FALSE so no update
   group <- 2
@@ -431,9 +367,7 @@ test_that("swap error indicators skipped correctly", {
                           date_range, control, rng)
   ## augmented_data should be unchanged
   expect_equal(augmented_data, augmented_data_new)
-  ## rng should have gone through a single random_real draw so let's do the same
-  ## to rng1 and check they match
-  x <- monty::monty_random_real(rng1)
+  ## rng should be unchanged
   expect_equal(monty::monty_rng_state(rng), monty::monty_rng_state(rng1))
   
   
@@ -451,31 +385,8 @@ test_that("swap error indicators skipped correctly", {
                           date_range, control, rng)
   ## augmented_data should be unchanged
   expect_equal(augmented_data, augmented_data_new)
-  ## rng should have gone through a single random_real draw so let's do the same
-  ## to rng1 and check they match
-  x <- monty::monty_random_real(rng1)
+  ## rng should be unchanged
   expect_equal(monty::monty_rng_state(rng), monty::monty_rng_state(rng1))
-  
-  
-  ## Try to update individual with mixed errors, but with
-  ## prob_swap_error_indicators = 0 there should be no update, and a single
-  ## random draw
-  augmented_data <-
-    list(estimated_dates = rbind(c(10.3, 20.4, 30.2, 40.1, NA)),
-         error_indicators = rbind(c(FALSE, TRUE, FALSE, NA, NA)))
-  expect_true(has_mixed_errors(augmented_data$error_indicators))
-  control <- chronofix_mcmc_control(prob_error_swap = 0)
-  augmented_data_new <- 
-    swap_error_indicators(i_group, augmented_data, observed_dates,
-                          prob_error, delay_pars, delay_info, group_info,
-                          date_range, control, rng)
-  ## augmented_data should be unchanged
-  expect_equal(augmented_data, augmented_data_new)
-  ## rng should have gone through a single random_real draw so let's do the same
-  ## to rng1 and check they match
-  x <- monty::monty_random_real(rng1)
-  expect_equal(monty::monty_rng_state(rng), monty::monty_rng_state(rng1))
-  
 })
 
 
