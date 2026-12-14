@@ -67,10 +67,7 @@ update_estimated_dates1 <- function(date, i_group, augmented_data,
                                     control, rng) {
   
   group_size <- length(i_group)
-  ## update each with probability prob_update_estimated_dates
-  update <- monty::monty_random_n_real(group_size, rng) < 
-    control$prob_update_estimated_dates
-  i_update <- i_group[update]
+  i_update <- i_group
   if (length(i_update) == 0) {
     return(augmented_data)
   }
@@ -149,9 +146,7 @@ update_error_indicators1 <- function(date, i_group, augmented_data,
   ## if FALSE, no update
   ## if TRUE, update with probability prob_update_error_indicators
   
-  update <- monty::monty_random_n_real(group_size, rng) < 
-    control$prob_update_error_indicators &
-    !is.na(augmented_data$error_indicators[i_group, date])
+  update <- !is.na(augmented_data$error_indicators[i_group, date])
   i_update <- i_group[update]
   if (length(i_update) == 0) {
     return(augmented_data)
@@ -473,8 +468,7 @@ swap_error_indicators <- function(i_group, augmented_data, observed_dates,
   ## if FALSE, no update
   ## if TRUE, update with probability prob_error_swap
   
-  update <- monty::monty_random_n_real(group_size, rng) < 
-    control$prob_error_swap &
+  update <- 
     vapply(i_group, 
            function (i) has_mixed_errors(augmented_data$error_indicators[i, ]),
            logical(1))

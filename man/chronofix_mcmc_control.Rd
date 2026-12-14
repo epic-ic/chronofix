@@ -16,10 +16,7 @@ chronofix_mcmc_control(
   upper_quantile = 0.99,
   earliest_possible_date = NULL,
   latest_possible_date = NULL,
-  date_buffer = 30,
-  prob_update_estimated_dates = 1,
-  prob_update_error_indicators = 1,
-  prob_error_swap = 1
+  date_buffer = 30
 )
 }
 \arguments{
@@ -35,7 +32,10 @@ every\code{thinning_factor}'th step is retained}
 
 \item{parallel}{Logical, indicating whether or not to run chains in parallel}
 
-\item{n_workers}{Number of workers to use for parallelisation}
+\item{n_workers}{Number of workers to use for parallelisation when
+\code{parallel = TRUE}. Ideally should be a divisor of \code{n_chains} (optimally
+it should be equal to \code{n_chains}), but should not be more than the number
+of cores available on your computer.}
 
 \item{progress}{Optional logical, indicating if we should print a
 progress bar while running.  If \code{NULL}, we use the value of the
@@ -68,17 +68,6 @@ will be taken as \code{date_buffer} days before the earliest date in the data.
 Similarly, if \code{latest_possible_date} is not specified then the latest
 possible date will be taken as \code{date_buffer} days after the latest date in
 the data.}
-
-\item{prob_update_estimated_dates}{The probability of proposing an update
-to each estimated date at each iteration in the MCMC}
-
-\item{prob_update_error_indicators}{The probability of proposing an update
-to each error indicator (with the corresponding estimated date updated
-accordingly) at each iteration in the MCMC}
-
-\item{prob_error_swap}{The probability of proposing to swap all errors to
-non-errors and vice versa (excluding missing dates) for individuals with at
-least one error and non-error at each iteration in the MCMC}
 }
 \value{
 List of control parameters
