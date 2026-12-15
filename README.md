@@ -9,17 +9,20 @@
 
 ## Installation
 
-Please install from our [r-universe](https://epic-ic.r-universe.dev/):
+Please install from our [r-universe](https://epic-ic.r-universe.dev/). `chronofix` uses random number generation from the `monty` package so you will need that installed too.
 
 ```r
 install.packages(
-  "chronofix",
-  repos = c("https://epic-ic.r-universe.dev", "https://cloud.r-project.org"))
+  c("chronofix", "monty")
+  repos = c("https://epic-ic.r-universe.dev",
+            "https://mrc-ide.r-universe.dev",
+            "https://cloud.r-project.org"))
 ```
 
 If you prefer, you can install from GitHub with `remotes`:
 
 ```r
+remotes::install_github("mrc-ide/monty", upgrade = FALSE)
 remotes::install_github("epic-ic/chronofix", upgrade = FALSE)
 ```
 
