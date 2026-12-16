@@ -12,11 +12,10 @@
 Please install from our [r-universe](https://epic-ic.r-universe.dev/). `chronofix` uses random number generation from the `monty` package so you will need that installed too.
 
 ```r
-install.packages(
-  c("chronofix", "monty")
-  repos = c("https://epic-ic.r-universe.dev",
-            "https://mrc-ide.r-universe.dev",
-            "https://cloud.r-project.org"))
+install.packages(c("chronofix", "monty"),
+                 repos = c("https://epic-ic.r-universe.dev",
+                           "https://mrc-ide.r-universe.dev",
+                           "https://cloud.r-project.org"))
 ```
 
 If you prefer, you can install from GitHub with `remotes`:
