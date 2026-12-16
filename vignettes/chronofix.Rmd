@@ -49,7 +49,7 @@ A typical analysis has the following steps, which this vignette will work throug
 5. **Check convergence** using the `posterior` or `coda` packages.
 6. **Get the results:**
     * delay estimates: using `chronofix_summarise_delays()` and `chronofix_plot_delays()`
-    * corrected linelist: using `chronofix_linelist()`
+    * corrected line list: using `chronofix_linelist()`
     * results for an individual: using `chronofix_summarise_individual()` and `chronofix_plot_individual()`
 
 ```{r setup}
