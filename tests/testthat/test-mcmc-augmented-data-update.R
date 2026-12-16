@@ -9,6 +9,14 @@ test_that("sampling order calculated correctly", {
   ## the order in to_resample and whether or not errors or missing dates have
   ## delay-connected dates to use for sampling
   expect_equal(
+    calc_batch_sampling_order(1, c(FALSE, NA, TRUE, NA, NA),
+                              model_info$group_info[[1]]$is_date_connected),
+    1)
+  expect_equal(
+    calc_batch_sampling_order(3, c(FALSE, NA, TRUE, NA, NA),
+                              model_info$group_info[[1]]$is_date_connected),
+    3)
+  expect_equal(
     calc_batch_sampling_order(c(1, 3), c(FALSE, NA, TRUE, NA, NA),
                               model_info$group_info[[1]]$is_date_connected),
     c(1, 3))
