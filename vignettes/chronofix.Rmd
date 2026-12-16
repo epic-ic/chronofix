@@ -77,6 +77,9 @@ delay_map <- data.frame(
 )
 ```
 
+```{r, echo = FALSE}
+delay_map
+```
 
 # Setting up initial values for fitted parameters
 
@@ -95,8 +98,8 @@ initial <- chronofix_mcmc_initial(
 The parameters being fitted are
 
 * the probability of error, `prob_error`
-* for each gamma-distributed delay, the shape parameter and the mean
-* for each log-normally-distributed delay, the mean (`meanlog`) and the precision (`precisionlog`), both of the log-delays
+* for each *gamma*-distributed delay, the shape parameter (`initial_delay_shape`) and the mean (`initial_delay_mean`)
+* for each *log-normally*-distributed delay, the mean (`meanlog`) and the precision (`precisionlog`), both of the log-delays
 
 # Setting up hyperparameters
 
