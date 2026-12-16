@@ -7,8 +7,21 @@
 ##'   
 ##' @param id The id of the individual to be summarised
 ##' 
-##' @return A list
+##' @return A list summarising the posterior estimates for the given individual.
+##'   The list will contain sublists named for each event relevant to the
+##'   individual's group, with these sublists containing for that event for the
+##'   given individual:
+##'   
+##'  * `observed`: the observed date in the date format used in your data.
 ##'
+##' * `prob_error`: the proportion of samples in which the observed date was
+##'   flagged as an error. This will be `NA` if the observed date was missing.
+##'
+##' * `estimated`: a data.frame with columns `Estimated dates`, listing the
+##'   unique possible estimated true dates in the posterior samples, and 
+##'   `Posterior weight`, containing the posterior weights corresponding to each
+##'   possible estimated true date
+##'   
 ##' @export
 chronofix_summarise_individual <- function(samples, id) {
   
