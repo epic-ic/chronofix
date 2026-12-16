@@ -194,3 +194,18 @@ test_that("chronofix_simulate_data handles vector and scalar n_per_group correct
   
 })
 
+
+test_that("chronofix_simulate_data errors when date range is too small", {
+  params <- toy_data_params()
+  params$date_range[2] <- params$date_range[1] + 1
+  
+  set.seed(1)
+  expect_error(
+    chronofix_simulate_data(
+      n_per_group = params$n_per_group,
+      group_names = params$group_names,
+      delay_info = params$delay_info,
+      error_params = params$error_params,
+      date_range = params$date_range),
+    "Could not generate valid true dates after 100 attempts.")
+})
