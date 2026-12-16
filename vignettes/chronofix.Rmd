@@ -36,18 +36,18 @@ The data can be prepared for use with `chronofix` with the `chronofix_prepare_da
 
 * `format` - the date format. The default is "%Y-%m-%d" (e.g. "2015-06-21"). For guidance on formats see `help(strptime)`.
 * `id` - the name of the column to use for unique individual identifiers (defaults to `"id"`)
-* `group` - the name of the group to use for groups (defaults to `"group"`)
+* `group` - the name of the column to use for groups (defaults to `"group"`)
 
 ```{r}
 data <- chronofix_prepare_data(data, format = "%Y-%m-%d", 
                                id = "id", group = "group")
 ```
 
-If your line list data conforms to the defaults then it does not need to run through this function to be ready for use (it will be checked subsequently that the data are correctly setup for use).
+If your line list data conforms to the defaults then it does not need to run through this function to be ready for use (it will be checked subsequently that the data are correctly set up for use).
 
 # The delay map
 
-In our example we assume that the events for the individuals in each group are linked by delays as illustrated by the DAGs (directed acylic graphs) in this diagram.
+In our example we assume that the events for the individuals in each group are linked by delays as illustrated by the DAGs (directed acyclic graphs) in this diagram.
 
 ```{r, echo=FALSE, out.width="90%"}
 knitr::include_graphics("./figs/Four_pathways.png")
@@ -75,11 +75,10 @@ delay_map <- data.frame(
     distribution = c("gamma", "gamma", "gamma", "log-normal",
                      "gamma", "log-normal")
 )
-```
 
-```{r, echo = FALSE}
 delay_map
 ```
+
 
 # Setting up initial values for fitted parameters
 
@@ -97,9 +96,9 @@ initial <- chronofix_mcmc_initial(
 
 The parameters being fitted are
 
-* the probability of error, `prob_error`
-* for each *gamma*-distributed delay, the shape parameter (`initial_delay_shape`) and the mean (`initial_delay_mean`)
-* for each *log-normally*-distributed delay, the mean (`meanlog`) and the precision (`precisionlog`), both of the log-delays
+* the **probability of error**, `prob_error`
+* for each **gamma-distributed delay**, the shape parameter (`initial_delay_shape`) and the mean (`initial_delay_mean`)
+* for each **log-normally-distributed delay**, the mean (`meanlog`) and the precision (`precisionlog`), both of the log-delays
 
 # Setting up hyperparameters
 
@@ -122,7 +121,7 @@ hyperparameters <- chronofix_hyperparameters(
 
 The prior distributions for the fitted parameters are
 
-* for the probability of error: a beta distribution
+* for the probability of error: a Beta distribution
 * for the shape parameter of each gamma-distributed delay: a Gamma distribution
 * for the mean of each gamma-distributed delay: an Inverse-Gamma distribution
 * for the mean of the log-delays for each log-normally-distributed delay: a Normal distribution
@@ -130,7 +129,7 @@ The prior distributions for the fitted parameters are
 
 # Setting up control parameters for the MCMC
 
-We setup control parameters for the MCMC using `chronofix_mcmc_control`. Here we can set things like the length of chains, how many chains, how much to discard as burn-in and how much we thin the remaining chains by. We can also specify whether to run the chains in parallel, and how many workers to use if we do. We also can set some information about the model, such as the earliest or latest possible true date.
+We set up control parameters for the MCMC using `chronofix_mcmc_control`. Here we can set things like the length of chains, how many chains, how much to discard as burn-in and how much we thin the remaining chains by. We can also specify whether to run the chains in parallel, and how many workers to use if we do. We also can set some information about the model, such as the earliest or latest possible true date.
 
 ```{r, echo = TRUE, message = FALSE}
 control <- chronofix_mcmc_control(
@@ -151,7 +150,7 @@ control <- chronofix_mcmc_control(
 
 # Running the MCMC
 
-When we have all our objects setup correctly, we run the MCMC using `chronofix_mcmc`.
+When we have all our objects set up correctly, we run the MCMC using `chronofix_mcmc`.
 
 ```{r, echo = TRUE, message = FALSE}
 samples <- chronofix_mcmc(data, delay_map, 
@@ -195,7 +194,7 @@ coda::effectiveSize(samples_mcmc_list)
 
 It is possible that your line list data does not have groups, such that for all individuals the same events are expected to occur and the same DAG defines the modelled delays between the events.
 
-In this case, the setup is simplified. We illustrate this using new example line list data, where essentially all individuals have the same events and DAG as the "community-alive" group above. Note that the `data` does not have a `group` column.
+In this case, the set up is simplified. We illustrate this using new example line list data, where essentially all individuals have the same events and DAG as the "community-alive" group above. Note that the `data` does not have a `group` column.
 
 ```{r}
 data <- read.csv("example_data_no_groups.csv")
@@ -212,7 +211,7 @@ delay_map <- data.frame(
 )
 ```
 
-Otherwise there is no difference in the setup resulting from the lack of groups in the line list data.
+Otherwise there is no difference in the set up resulting from the lack of groups in the line list data.
 
 ```{r, echo = TRUE, message = FALSE}
 samples <- chronofix_mcmc(data, delay_map, 
