@@ -282,7 +282,6 @@ chronofix_linelist_impute_dates <- function(data_dates,
 
 
 get_modal_alternative_date <- function(est_dates, obs_date) {
-  
   if (!is.na(obs_date)) {
     obs_date <- date_to_int(obs_date)
     est_dates <- est_dates[est_dates != obs_date]
