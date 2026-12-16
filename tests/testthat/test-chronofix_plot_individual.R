@@ -19,7 +19,7 @@ test_that("chronofix_plot_individual requires samples to be chronofix_mcmc_sampl
 })
 
 
-test_that("chronofix_plot_delays generates a correct standard ggplot", {
+test_that("chronofix_plot_individual generates a correct standard ggplot", {
   mock_samples <- make_mock_samples()
   p <- chronofix_plot_individual(samples = mock_samples, id = 9)
   expect_s3_class(p, "ggplot")
