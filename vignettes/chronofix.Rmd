@@ -17,19 +17,40 @@ options(width = 100)
 
 # Overview
 
-Line lists record the dates of key events for each individual in an outbreak, such as symptom onset, hospitalisation and death. The delays between these events (ex. time from symptom onset to hospitalisation) are important for outbreak response, but line lists often contain missing dates and recording errors, such as mistyped dates. These can distort time series data and bias delay estimates if they are ignored, while cleaning the data manually is time-consuming, subjective and the uncertainty in corrections cannot be accounted for in subsequent analyses.
+Line lists record the dates of key events for each individual in an outbreak, such as symptom onset, hospitalisation and death. The delays between these events (ex. time from symptom onset to hospitalisation) are important for outbreak response, but line lists often contain missing dates and recording errors, such as mistyped dates. These can distort time series data and bias delay estimates if they are ignored, while cleaning the data manually can be time-consuming, subjective and the uncertainty in corrections is not accounted for in subsequent analyses.
 
 `chronofix` addresses these issues by:
 
-* **estimating delay distributions** between events,
 * **identifying recorded dates that are likely to be wrong** by calculating a probability of error for each recorded date,
-* **inferring the true dates**, both for missing dates and dates that are likely to be wrong.
+* **inferring the true dates**, both for missing dates and dates that are likely to be wrong,
+* **estimating delay distributions** between events.
 
 By jointly estimating correct dates and delays together, uncertainty about which dates are wrong is carried through to the delay estimates.
 
 ## How it works
 
+`chronofix` uses a Bayesian framework fitted by Markov Chain Monte Carlo (MCMC). In brief:
+
+* Each individual belongs to a **group** (for example, an epidemiological pathway such as "hospitalised and died"), which determines which events they experience and the delays between them. These delays are described by a **delay_map** (see below). Note: [TODO: add something about how groups don't need to be epi pathways]
+* Each delay can be either a gamma or log-normal distribution.
+* Each recorded date is either **correct** (recorded date matches the true event date), **erroneous** or **missing**. A single error probability is shared across all recorded dates.
+* The true event dates are unknown and estimated alongside the delay parameters and the probability of error.
+
+Full details are given in our paper [TODO: cite paper](LINK).
+
 ## Workflow
+
+A typical analysis has the following steps, which this vignette will work through:
+
+1. **Prepare the line list** with `chronofix_prepare_data()` if the line list is not already in the expected format.
+2. **Define the delays** to estimate using a delay map.
+3. **Choose the priors, initial values and MCMC settings** with `chronofix_hyperparameters()`, `chronofix_mcmc_initial()`, `chronofix_mcmc_control()`.
+4. **Fit the model** with `chronofix_mcmc()`.
+5. **Check convergence** using the `posterior` or `coda` packages.
+6. **Get the results:**
+    * delay estimates: using `chronofix_summarise_delays()` and `chronofix_plot_delays()`
+    * corrected linelist: using `chronofix_linelist()`
+    * results for an individual: using `chronofix_summarise_individual()` and `chronofix_plot_individual()`
 
 ```{r setup}
 library(chronofix)
