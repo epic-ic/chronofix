@@ -32,25 +32,28 @@ make_mock_samples <- function(id = "id", group = "group",
   
   error_indicators <- array(NA, dim = c(n_ind, n_evt, n_samp))
   
-  for (i in seq_len(n_ind)) {
-    allowed_events <- switch(
-      observed_data[[group]][i],
-      "community-alive" = c(1, 3),
-      "hospitalised-alive" = c(1, 2, 3, 5),
-      "community-dead" = c(1, 3, 4)
-    )
-    
-    for (e in allowed_events) {
-      estimated_dates[i, e, ] <- 
-        date_to_int(as.Date("2025-01-01") + e + seq_len(n_samp)) + runif(n_samp)
-      error_indicators[i, e, ] <- c(FALSE, FALSE, TRUE, TRUE)
-    }
-  }
-  
   rownames(estimated_dates) <- observed_data[[id]]
   colnames(estimated_dates) <- setdiff(names(observed_data), c(id, group))
   rownames(error_indicators) <- observed_data[[id]]
   colnames(error_indicators) <- setdiff(names(observed_data), c(id, group))
+  
+  for (i in seq_len(n_ind)) {
+    allowed_events <- switch(
+      observed_data[[group]][i],
+      "community-alive" = c("onset", "report"),
+      "hospitalised-alive" = c("onset", "hospitalisation", "report", 
+                               "discharge"),
+      "community-dead" = c("onset", "report", "death")
+    )
+    
+    for (e in allowed_events) {
+      estimated_dates[i, e, ] <- 
+        date_to_int(observed_data[i, e]) + c(0, 0, 1, 2) + runif(n_samp)
+      error_indicators[i, e, ] <- c(FALSE, FALSE, TRUE, TRUE)
+    }
+  }
+  
+  
   
   samples <- list(
     data = chronofix_prepare_data(observed_data, id = id, group = group,
