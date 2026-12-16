@@ -17,6 +17,20 @@ options(width = 100)
 
 # Overview
 
+Line lists record the dates of key events for each individual in an outbreak, such as symptom onset, hospitalisation and death. The delays between these events (ex. time from symptom onset to hospitalisation) are important for outbreak response, but line lists often contain missing dates and recording errors, such as mistyped dates. These can distort time series data and bias delay estimates if they are ignored, while cleaning the data manually is time-consuming, subjective and the uncertainty in corrections cannot be accounted for in subsequent analyses.
+
+`chronofix` addresses these issues by:
+
+* **estimating delay distributions** between events,
+* **identifying recorded dates that are likely to be wrong** by calculating a probability of error for each recorded date,
+* **inferring the true dates**, both for missing dates and dates that are likely to be wrong.
+
+By jointly estimating correct dates and delays together, uncertainty about which dates are wrong is carried through to the delay estimates.
+
+## How it works
+
+## Workflow
+
 ```{r setup}
 library(chronofix)
 ```
