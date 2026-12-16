@@ -35,7 +35,31 @@ initial values for the parameters}
 how the MCMC is run}
 }
 \value{
-A \code{chronofix_mcmc_samples} object
+A \code{chronofix_mcmc_samples} object. This is a list containing:
+\itemize{
+\item \code{data}: the input \code{data}
+\item \code{delay_map}: the input \code{delay_map}
+\item \code{pars}: a 2d array with (named) rows representing fitted parameters and
+columns representing samples (after removal of burn-in, thinning and
+combining chains), such that \code{pars[i, j]} is the fitted
+estimate of the \code{i}th parameter from the \code{j}th sample
+\item \code{density}: a vector of the log-posterior densities where \code{density[j]} is
+the log-posterior density of the \code{j}th sample
+\item \code{augmented_data}: a list of two 3d arrays, \code{estimated_dates} and
+\code{error_indicators}. For the \code{i}th individual, \code{j}th event and \code{k}th
+sample, \code{estimated_dates[i, j, k]} is the estimated true date and
+\code{error_indicators[i, j, k]} is the error indicator (\code{TRUE} means the
+observed date is flagged as an error, \code{FALSE} means the observed date
+is flagged as correct, \code{NA} means the observed date is missing)
+\item \code{full_chains}: a \code{chronofix_mcmc_samples} object itself, in which \code{pars}
+is a 3d array where \code{pars[i, j, k]} is the fitted estimate of the \code{i}th
+parameter from the \code{j}th sample of the \code{k}th chain, and \code{density} is a 2d
+array such that \code{density[j, k]} is the posterior log-density of the \code{j}th
+sample from the \code{k}th chain. These are provided so that e.g. full-chain
+diagnostics can be calculated or traceplots or ranplots can be produced
+for the full chains. The \code{augmented_data} and \code{full_chain} objects
+within this are NULL.
+}
 }
 \description{
 Run MCMC
