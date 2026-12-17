@@ -56,7 +56,9 @@ A typical analysis has the following steps, which this vignette will work throug
 library(chronofix)
 ```
 
-# Example data
+# 1. Prepare the line list
+
+## Example data
 
 We illustrate `chronofix` using some example line list data simulated with epidemiological pathways relevant to an Ebola Virus Disease epidemic. In this line list each individual has a unique identifier `id` and is allocated to a `group` which identifies the pathway for the individual. The remaining columns represent the observed dates for events. Some observed dates may be missing (recorded as `NA`) because either the event is not relevant to the pathway of the group for that individual, or because the date for a relevant event was not recorded.
 
@@ -65,7 +67,7 @@ data <- read.csv("example_data.csv")
 head(data, 10)
 ```
 
-# Preparing the data
+## Preparing the data
 
 The data can be prepared for use with `chronofix` with the `chronofix_prepare_data` function. This allows users to specify 
 
@@ -80,7 +82,9 @@ data <- chronofix_prepare_data(data, format = "%Y-%m-%d",
 
 If your line list data conforms to the defaults then it does not need to run through this function to be ready for use (it will be checked subsequently that the data are correctly set up for use).
 
-# The delay map
+# 2. Define the delays
+
+## The delay map
 
 In our example we assume that the events for the individuals in each group are linked by delays as illustrated by the DAGs (directed acyclic graphs) in this diagram.
 
@@ -114,8 +118,9 @@ delay_map <- data.frame(
 delay_map
 ```
 
+# 3. Priors, initial values and MCMC settings
 
-# Setting up initial values for fitted parameters
+## Setting up initial values for fitted parameters
 
 Initial values are set with `chronofix_mcmc_initial`.
 
@@ -135,7 +140,7 @@ The parameters being fitted are
 * for each **gamma-distributed delay**, the shape parameter (`initial_delay_shape`) and the mean (`initial_delay_mean`)
 * for each **log-normally-distributed delay**, the mean (`meanlog`) and the precision (`precisionlog`), both of the log-delays
 
-# Setting up hyperparameters
+## Setting up hyperparameters
 
 Hyperparameters are set with `chronofix_hyperparameters`.
 
@@ -162,7 +167,7 @@ The prior distributions for the fitted parameters are
 * for the mean of the log-delays for each log-normally-distributed delay: a Normal distribution
 * for the precision of the log-delays for each log-normally-distributed delay: a Gamma distribution
 
-# Setting up control parameters for the MCMC
+## Setting up control parameters for the MCMC
 
 We set up control parameters for the MCMC using `chronofix_mcmc_control`. Here we can set things like the length of chains, how many chains, how much to discard as burn-in and how much we thin the remaining chains by. We can also specify whether to run the chains in parallel, and how many workers to use if we do. We also can set some information about the model, such as the earliest or latest possible true date.
 
@@ -183,7 +188,9 @@ control <- chronofix_mcmc_control(
 )
 ```
 
-# Running the MCMC
+# 4. Fit the model
+
+## Running the MCMC
 
 When we have all our objects set up correctly, we run the MCMC using `chronofix_mcmc`.
 
@@ -194,17 +201,9 @@ samples <- chronofix_mcmc(data, delay_map,
                           control = control)
 ```
 
-# Plotting the estimated delay distributions
+# 5. Check convergence
 
-```{r, echo = TRUE, message = FALSE, out.width="90%"}
-chronofix_plot_delays(samples, plot_style = "ribbon")
-```
-
-```{r, echo = TRUE, message = FALSE, out.width="90%"}
-chronofix_plot_delays(samples, plot_style = "spaghetti")
-```
-
-# Conversion to formats compatible with the `posterior` or `coda` packages
+## Conversion to formats compatible with the `posterior` or `coda` packages
 
 For MCMC diagnostics, we suggest using suitable functions from the `posterior` or `coda` packages. We implement methods to allow conversion of the `$pars` object for these two packages.
 
