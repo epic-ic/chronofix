@@ -288,7 +288,7 @@ chronofix_plot_individual(samples, id = 5)
 
 It is possible that your line list data does not have groups, such that for all individuals the same events are expected to occur and the same DAG defines the modelled delays between the events.
 
-In this case, the set up is simplified. We illustrate this using new example line list data, where essentially all individuals have the same events and DAG as the "community-alive" group above. Note that the `data` does not have a `group` column.
+In this case, the set up is simplified. We illustrate this using new example line list data, where essentially all individuals have the same events and DAG as the "hospitalised-alive" group above. Note that the `data` does not have a `group` column.
 
 ```{r}
 data <- read.csv("example_data_no_groups.csv")
