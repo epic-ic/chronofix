@@ -15,6 +15,16 @@ knitr::opts_chunk$set(
 options(width = 100)
 ```
 
+<style>
+h1 { margin-top: 2em; }
+table { font-size: 0.85em; }
+img.no-border {
+  border: none;
+  padding: 0;
+  background-color: transparent;
+}
+</style>
+
 # Overview
 
 Line lists record the dates of key events for each individual in an outbreak, such as symptom onset, hospitalisation and death. The delays between these events (ex. time from symptom onset to hospitalisation) are important for outbreak response, but line lists often contain missing dates and recording errors, such as mistyped dates. These can distort time series data and bias delay estimates if they are ignored, while cleaning the data manually can be time-consuming, subjective and the uncertainty in corrections is not accounted for in subsequent analyses.
