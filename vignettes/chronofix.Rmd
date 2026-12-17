@@ -224,6 +224,42 @@ samples_mcmc_list <- coda::as.mcmc.list(samples)
 coda::effectiveSize(samples_mcmc_list)
 ```
 
+# 6. Results
+
+## Delay estimates
+
+::: {style="overflow-x: auto; white-space: nowrap;"}
+```{r}
+delay_summary <- chronofix_summarise_delays(samples)
+knitr::kable(delay_summary)
+```
+:::
+
+### Plotting the estimated delay distributions
+
+```{r, fig.width = 8, fig.height = 9.5, out.width = "100%"}
+chronofix_plot_delays(samples, plot_style = "ribbon")
+```
+
+```{r, fig.width = 8, fig.height = 9.5, out.width = "100%"}
+chronofix_plot_delays(samples, plot_style = "spaghetti")
+```
+
+## Corrected line list
+
+```{r, eval = FALSE, eval = FALSE}
+chronofix_linelist(samples, filename = "corrected_linelist.xlsx")
+```
+
+## Results for an individual
+
+```{r}
+chronofix_summarise_individual(samples, id = 5)
+```
+
+```{r, fig.width = 8, fig.height = 7, out.width = "90%"}
+chronofix_plot_individual(samples, id = 5)
+```
 
 # Models without groups
 
