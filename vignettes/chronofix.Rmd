@@ -284,6 +284,50 @@ chronofix_plot_individual(samples, id = 5)
 
 ## Grouping by other attributes
 
+Groups do not have to be different epidemiological pathways. Here, all individuals follow the same pathway (onset, report, hospitalisation and discharge), but we want to know whether delays differ between younger and older patients. We therefore define two groups by age, `"under-50"` and `"50-plus"`, which share the same DAG.
+
+```{r}
+data_age <- read.csv("example_data_age.csv")
+head(data_age, 10)
+```
+
+In the delay map, each group gets its own row for every delay we want to estimate separately. Here, onset-to-hospitalisation and hospitalisation-to-discharge are estimated separately for each age group, while onset-to-report is assumed to be the same for both, so both groups are listed together in a single row.
+
+```{r}
+delay_map_age <- data.frame(
+  from = c("onset",
+           "onset", "onset",
+           "hospitalisation", "hospitalisation"),
+  to = c("report",
+         "hospitalisation", "hospitalisation",
+         "discharge", "discharge"),
+  group = I(list(c("50-plus", "under-50"),
+                 "under-50", "50-plus",
+                 "under-50", "50-plus")),
+  distribution = c("gamma",
+                   "gamma", "gamma",
+                   "log-normal", "log-normal")
+)
+```
+
+::: {style="overflow-x: auto; white-space: nowrap;"}
+```{r, echo = FALSE}
+delay_map_age_display <- delay_map_age
+delay_map_age_display$group <- vapply(delay_map_age$group, paste,
+                                      character(1), collapse = ", ")
+knitr::kable(delay_map_age_display)
+```
+:::
+
+The model is then fitted in exactly the same way as before, and the results report separate delay estimates for each age group.
+
+```{r, eval = FALSE}
+samples_age <- chronofix_mcmc(data_age, delay_map_age,
+                              hyperparameters = hyperparameters,
+                              initial = initial,
+                              control = control)
+```
+
 ## Models without groups
 
 It is possible that your line list data does not have groups, such that for all individuals the same events are expected to occur and the same DAG defines the modelled delays between the events.
