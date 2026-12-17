@@ -86,3 +86,38 @@ data_single$group <- NULL
 
 write.csv(data_single, 
           "vignettes/example_data_no_groups.csv", row.names = FALSE)
+
+## Setup and generate the age-group vignette data
+
+set.seed(1)
+
+group_names_age <- c("50-plus", "under-50")
+
+delay_info_age <- data.frame(
+  from = c("onset", "onset", "onset", "hospitalisation", "hospitalisation"),
+  to = c("report", "hospitalisation", "hospitalisation",
+         "discharge", "discharge"),
+  group = I(list(group_names_age,
+                 group_names_age[1], group_names_age[2],
+                 group_names_age[1], group_names_age[2])),
+  distribution = c("gamma", "gamma", "gamma", "log-normal", "log-normal")
+)
+
+delay_info_age$mean <- c(10, 6, 9, 15, 22)
+delay_info_age$cv <- c(0.3, 0.2, 0.2, 0.5, 0.5)
+
+sim_data_age <- chronofix_simulate_data(
+  n_per_group = c(20, 20),
+  group_names = group_names_age,
+  delay_info = delay_info_age,
+  error_params = list(prop_missing_data = 0.2, prob_error = 0.05),
+  date_range = as.integer(as.Date(c("2025-01-01", "2025-12-31"))),
+  format = "%Y-%m-%d"
+)
+
+data_age <- sim_data_age$observed_data
+k <- sample(seq_len(nrow(data_age)))
+data_age <- data_age[k, ]
+data_age$id <- seq_len(nrow(data_age))
+
+write.csv(data_age, "vignettes/example_data_age.csv", row.names = FALSE)
