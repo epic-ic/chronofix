@@ -18,13 +18,17 @@ make_delay_summary_mock <- function() {
     dimnames = list(param_names, NULL)
   )
   
+  data <- data.frame()
+  attr(data, "group") <- "group"
+  
   pars["delay1_mean", ] <- c(1, 2, 3, 4, 5)
   pars["delay1_shape", ] <- c(2, 4, 6, 8, 10)
   pars["delay2_meanlog", ] <- c(1, 2, 3, 4, 5)
   pars["delay2_precisionlog", ] <- c(3, 3, 3, 3, 3)
   
   mock_samples <- list(pars = pars,
-                       delay_map = delay_map)
+                       delay_map = delay_map,
+                       data = data)
   
   class(mock_samples) <- "chronofix_mcmc_samples"
   mock_samples
