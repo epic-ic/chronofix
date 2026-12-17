@@ -280,7 +280,11 @@ chronofix_summarise_individual(samples, id = 5)
 chronofix_plot_individual(samples, id = 5)
 ```
 
-# Models without groups
+# Other examples
+
+## Grouping by other attributes
+
+## Models without groups
 
 It is possible that your line list data does not have groups, such that for all individuals the same events are expected to occur and the same DAG defines the modelled delays between the events.
 
