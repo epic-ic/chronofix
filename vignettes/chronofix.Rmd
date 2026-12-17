@@ -140,29 +140,27 @@ knitr::kable(delay_map_display)
 
 # 3. Priors, initial values and MCMC settings
 
-## Setting up initial values for fitted parameters
+## What chronofix estimates
 
-Initial values are set with `chronofix_mcmc_initial`.
+`chronofix` estimates the following parameters:
 
-```{r, echo = TRUE, message = FALSE}
-initial <- chronofix_mcmc_initial(
-  initial_delay_shape = 1,
-  initial_delay_mean = 5,
-  initial_delay_meanlog = 1,
-  initial_delay_precisionlog = 1,
-  initial_prob_error = 0.1
-)
-```
+* the **probability of error**: the probability that any recorded date is wrong (shared across all dates)
+* for each **gamma-distributed delay**: its **mean** and **shape**
+* for each **log-normally distributed delay**: the **mean** and **precision** of the log delay
 
-The parameters being fitted are
+`chronofix` also estimates the true date of every event, but these do not need priors or initial values to be set by the user.
 
-* the **probability of error**, `prob_error`
-* for each **gamma-distributed delay**, the shape parameter (`initial_delay_shape`) and the mean (`initial_delay_mean`)
-* for each **log-normally-distributed delay**, the mean (`meanlog`) and the precision (`precisionlog`), both of the log-delays
+## Priors
 
-## Setting up hyperparameters
+The prior distributions are set for each parameter using `chronofix_hyperparameters()`:
 
-Hyperparameters are set with `chronofix_hyperparameters`.
+| Parameter | Prior Distribution | Arguments | Default |
+|:---|:---|:---|:---|
+| Probability of error | Beta | `prob_error_shape1`, `prob_error_shape2` | Beta(1, 1) |
+| Gamma delay: shape | Gamma (shape, rate) | `gamma_shape_prior_shape`, `gamma_shape_prior_rate` | Gamma(1, 1) |
+| Gamma delay: mean | Inverse-gamma (shape, scale) | `gamma_mean_prior_shape`, `gamma_mean_prior_scale` | Inverse-gamma(1, 1) |
+| Log-normal delay: mean of log-delay | Normal (mean, precision) | `log_normal_meanlog_prior_mean`, `log_normal_meanlog_prior_precision` | Normal(0, 1) |
+| Log-normal delay: precision of log-delay | Gamma (shape, rate) | `log_normal_precisionlog_prior_shape`, `log_normal_precisionlog_prior_rate` | Gamma(1, 1) |
 
 ```{r, echo = TRUE, message = FALSE}
 hyperparameters <- chronofix_hyperparameters(
@@ -179,34 +177,70 @@ hyperparameters <- chronofix_hyperparameters(
 )
 ```
 
-The prior distributions for the fitted parameters are
+Or, as the above uses the default parameters, you can simply run:
 
-* for the probability of error: a Beta distribution
-* for the shape parameter of each gamma-distributed delay: a Gamma distribution
-* for the mean of each gamma-distributed delay: an Inverse-Gamma distribution
-* for the mean of the log-delays for each log-normally-distributed delay: a Normal distribution
-* for the precision of the log-delays for each log-normally-distributed delay: a Gamma distribution
+```{r, echo = TRUE, message = FALSE}
+hyperparameters <- chronofix_hyperparameters()
+```
 
-## Setting up control parameters for the MCMC
+## Initial values
 
-We set up control parameters for the MCMC using `chronofix_mcmc_control`. Here we can set things like the length of chains, how many chains, how much to discard as burn-in and how much we thin the remaining chains by. We can also specify whether to run the chains in parallel, and how many workers to use if we do. We also can set some information about the model, such as the earliest or latest possible true date.
+To set the MCMC starting values for each parameter, use `chronofix_mcmc_initial`.
+
+```{r, echo = TRUE, message = FALSE}
+initial <- chronofix_mcmc_initial(
+  initial_delay_shape = 1,          # gamma delays: shape
+  initial_delay_mean = 5,           # gamma delays: mean
+  initial_delay_meanlog = 1,        # log-normal delays: mean of log-delay
+  initial_delay_precisionlog = 1,   # log-normal delays: precision of log-delay
+  initial_prob_error = 0.1          # probability of error
+)
+```
+
+The initial delay distributions are also used to choose starting values for the true dates (see `lower_quantile` and `upper_quantile` in MCMC settings). If the MCMC has converged, results should not depend on the initial values, so they only need to be roughly plausible.
+
+## MCMC settings
+
+We set up control parameters for the MCMC using `chronofix_mcmc_control`.
 
 ```{r, echo = TRUE, message = FALSE}
 control <- chronofix_mcmc_control(
+  # length and number of chains
   n_steps = 1000,
   burnin = 500,
   thinning_factor = 2,
   n_chains = 4,
+  # running the chains
   parallel = TRUE,
   n_workers = 2,
   progress = NULL,
+  # initialising the true dates
   lower_quantile = 0.01,
   upper_quantile = 0.99,
+  # allowed range of true dates
   earliest_possible_date = NULL,
   latest_possible_date = NULL,
   date_buffer = 30
 )
 ```
+
+Here we can set:
+
+* **Length and number of chains:**
+  - `n_steps`: the number of steps to run
+  - `burnin`: the amount of initial steps to be discarded as burn-in
+  - `thinning_factor`: every nth step to keep after burn-in
+
+  Here, 4 chains × (1,000 − 500) / 2 gives 1,000 posterior samples. These are short runs so that the vignette     builds quickly, but real analyses usually need longer chains (see "check convergence" below).
+* **Running the chains:**
+  - `parallel`: whether chains are run in parallel or not
+  - `n_workers`: the number of parallel workers (e.g. cores) to use
+  - `progress`: controls the progress bar
+* **Initialising the true dates:**
+  - `lower_quantile` and `upper_quantile`: the range of each initial delay distribution considered plausible when choosing starting values for the true dates
+* **Allowed range of true dates:**
+  - `date_buffer`: by default, true dates can fall this many days before the earliest or after the latest recorded date
+  - `earliest_possible_date` and `latest_possible_date` set this date range directly instead (in YYYY-MM-DD format).
 
 # 4. Fit the model
 
@@ -240,6 +274,7 @@ If you prefer to use the `coda` package you can use `coda::as.mcmc.list` to conv
 
 ```{r}
 samples_mcmc_list <- coda::as.mcmc.list(samples)
+
 coda::effectiveSize(samples_mcmc_list)
 ```
 
