@@ -249,6 +249,7 @@ Here we can set:
 When we have all our objects set up correctly, we run the MCMC using `chronofix_mcmc`.
 
 ```{r, echo = TRUE, message = FALSE}
+set.seed(1)
 samples <- chronofix_mcmc(data, delay_map, 
                           hyperparameters = hyperparameters,
                           initial = initial,
