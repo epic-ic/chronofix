@@ -49,6 +49,8 @@ chronofix_plot_delays <- function(samples,
   
   assert_is(samples, "chronofix_mcmc_samples")
   
+  has_groups <- !is.null(attr(samples$data, "group"))
+  
   delay_map <- samples$delay_map
   plot_style <- match.arg(plot_style)
   
@@ -127,11 +129,16 @@ chronofix_plot_delays <- function(samples,
     group_title <- sprintf("Group: %s", clean_group)
     delay_title <- sprintf("%s to %s", clean_from, clean_to)
     
-    # for facet_by_group = FALSE
-    panel_title <- sprintf(
-      "<span style='color: #334155;'>Group: %s</span><br><span style='color: #000000;'>%s</span>",
-      clean_group_wrapped, delay_title
-    )
+    if (has_groups) {
+      panel_title <- sprintf(
+        "<span style='color: #334155;'>Group: %s</span><br><span style='color: #000000;'>%s</span>",
+        clean_group_wrapped, delay_title)
+    } else {
+      panel_title <- sprintf(
+        "<span style='color: #000000;'>%s</span>",
+        delay_title)
+    }
+    
     
     current_max_x <- if (share_x_axis) global_max_x else local_max_x[i]
     x_seq <- seq(0.01, current_max_x, length.out = n_points)
@@ -314,7 +321,7 @@ chronofix_plot_delays <- function(samples,
           build_base_plot(cell_data, cell_spaghetti) +
           facet_wrap(~ Delay_Title, scales = facet_scales) +
           labs(
-            title = if (j == 1L) as.character(g) else " ",
+            title = if (j == 1L & has_groups) as.character(g) else " ",
             y = if (j == 1L) "Probability Density" else " ",
             x = if (k == n_rows) "Delay (Days)" else " "
           ) +
