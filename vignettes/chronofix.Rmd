@@ -264,7 +264,7 @@ chronofix_plot_delays(samples, plot_style = "spaghetti")
 
 ## Corrected line list
 
-```{r, eval = FALSE, eval = FALSE}
+```{r, eval = FALSE}
 chronofix_linelist(samples, filename = "corrected_linelist.xlsx")
 ```
 
