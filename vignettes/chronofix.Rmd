@@ -101,6 +101,7 @@ The information about the delays represented by the DAGs is communicated to `chr
 
 For our example here we construct a delay map based on the DAGs. We will assume that the onset-to-report delay distribution is shared across all groups, while onset-to-hospitalisation has different distributions for the "hospitalised-alive" and "hospitalised-dead" groups. We additionally assume that all delays are gamma-distributed, except for hospitalisation-to-death and hospitalisation-to-discharge which are both assumed to be log-normally-distributed.
 
+
 ```{r}
 delay_map <- data.frame(
     from = c("onset", "onset", "onset",
@@ -114,9 +115,16 @@ delay_map <- data.frame(
     distribution = c("gamma", "gamma", "gamma", "log-normal",
                      "gamma", "log-normal")
 )
-
-delay_map
 ```
+
+::: {style="overflow-x: auto; white-space: nowrap;"}
+```{r, echo = FALSE}
+#> this is just for the table to display more clearly in the vignette
+delay_map_display <- delay_map
+delay_map_display$group <- vapply(delay_map$group, paste, character(1), collapse = ", ")
+knitr::kable(delay_map_display)
+```
+:::
 
 # 3. Priors, initial values and MCMC settings
 
