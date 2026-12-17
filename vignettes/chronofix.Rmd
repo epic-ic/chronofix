@@ -88,7 +88,7 @@ If your line list data conforms to the defaults then it does not need to run thr
 
 In our example we assume that the events for the individuals in each group are linked by delays as illustrated by the DAGs (directed acyclic graphs) in this diagram.
 
-```{r, echo=FALSE, out.width="90%"}
+```{r, echo=FALSE, out.width="90%", fig.align="center",out.extra='class="no-border"'}
 knitr::include_graphics("./figs/Four_pathways.png")
 ```
 
