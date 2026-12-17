@@ -270,6 +270,14 @@ samples_df <- posterior::as_draws_df(samples)
 posterior::summarise_draws(samples_df)
 ```
 
+The `posterior` draws formats are also compatible with the `bayesplot` package for creating e.g. trace or rank plots. Note the `full_chains` object within a `chronofix_mcmc_samples` object is itself a `chronofix_mcmc_samples` object, so we can convert this too. For instance, we can create a trace plot of the full chains (with the burn-in shaded in grey) and a rank plot of the samples.
+
+```{r, fig.width = 10, fig.height = 7.5, fig.align='center', out.width = "100%"}
+full_chains_df <- posterior::as_draws_df(samples$full_chains)
+bayesplot::color_scheme_set("viridis")
+bayesplot::mcmc_trace(full_chains_df, n_warmup = control$burnin)
+bayesplot::mcmc_rank_overlay(samples_df)
+```
 
 If you prefer to use the `coda` package you can use `coda::as.mcmc.list` to convert to an `mcmc.list` object.
 
