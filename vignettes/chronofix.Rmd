@@ -248,7 +248,7 @@ delay_map <- data.frame(
 
 Otherwise there is no difference in the set up resulting from the lack of groups in the line list data.
 
-```{r, echo = TRUE, message = FALSE}
+```{r, echo = TRUE, message = FALSE, eval = FALSE}
 samples <- chronofix_mcmc(data, delay_map, 
                           hyperparameters = hyperparameters,
                           initial = initial,
