@@ -332,7 +332,7 @@ samples_age <- chronofix_mcmc(data_age, delay_map_age,
 
 It is possible that your line list data does not have groups, such that for all individuals the same events are expected to occur and the same DAG defines the modelled delays between the events.
 
-In this case, the set up is simplified. We illustrate this using new example line list data, where essentially all individuals have the same events and DAG as the "hospitalised-alive" group above. Note that the `data` does not have a `group` column.
+In this case, the setup is simplified. We illustrate this using new example line list data, where essentially all individuals have the same events and DAG as the "hospitalised-alive" group above. Note that the `data` does not have a `group` column.
 
 ```{r}
 data <- read.csv("example_data_no_groups.csv")
@@ -349,7 +349,7 @@ delay_map <- data.frame(
 )
 ```
 
-Otherwise there is no difference in the set up resulting from the lack of groups in the line list data.
+Otherwise there is no difference in the setup resulting from the lack of groups in the line list data.
 
 ```{r, echo = TRUE, message = FALSE, eval = FALSE}
 samples <- chronofix_mcmc(data, delay_map, 
