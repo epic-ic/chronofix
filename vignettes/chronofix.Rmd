@@ -41,7 +41,7 @@ By jointly estimating correct dates and delays together, uncertainty about which
 
 `chronofix` uses a Bayesian framework fitted by Markov Chain Monte Carlo (MCMC). In brief:
 
-* Each individual belongs to a **group** (for example, an epidemiological pathway such as "hospitalised and died"), which determines which events they experience and the delays between them. These delays are described by a **delay_map** (see below). Note: [TODO: add something about how groups don't need to be epi pathways]
+* Each individual belongs to a **group**, which determines which events they experience and the delays between them. These delays are described by a **delay_map** (see below).
 * Each delay can be either a gamma or log-normal distribution.
 * Each recorded date is either **correct** (recorded date matches the true event date), **erroneous** or **missing**. A single error probability is shared across all recorded dates.
 * The true event dates are unknown and estimated alongside the delay parameters and the probability of error.
@@ -102,14 +102,16 @@ In our example we assume that the events for the individuals in each group are l
 knitr::include_graphics("./figs/Four_pathways.png")
 ```
 
-The information about the delays represented by the DAGs is communicated to `chronofix` by a "delay map". This is a data frame where each row indicates a delay to be modelled. The delay map has columns
+The information about the delays represented by the DAGs is communicated to `chronofix` by a "delay map". This is a data frame where each row indicates a delay to be modelled. The delay map has the following columns:
 
 * `from` - the name of the event that the delay is from
 * `to` - the name of the event that the delay is to
 * `group` - a list column that indicates the group or groups that the delay is relevant to. A vector of group names in a cell indicates that the delay distribution (and its parameters) are shared between the specified groups.
 * `distribution` - the name of the distribution for the delay. Currently supported options are `"gamma"` or `"log-normal"`.
 
-For our example here we construct a delay map based on the DAGs. We will assume that the onset-to-report delay distribution is shared across all groups, while onset-to-hospitalisation has different distributions for the "hospitalised-alive" and "hospitalised-dead" groups. We additionally assume that all delays are gamma-distributed, except for hospitalisation-to-death and hospitalisation-to-discharge which are both assumed to be log-normally-distributed.
+In this vignette, groups are different epidemiological pathways (for example, "hospitalised and died"), but they do not have to be. Different groups can have exactly the same events and delays but be defined by other attributes, such as age or location. Listing the same delay in separate rows for each group gives each group its own delay estimates, while listing several groups in a single row means they share one delay distribution.
+
+For our example here we construct a delay map based on the DAGs. We will assume that the onset-to-report delay distribution is shared across all groups (one row listing all four groups), while onset-to-hospitalisation has different distributions for the "hospitalised-alive" and "hospitalised-dead" groups (two separate rows). We additionally assume that all delays are gamma-distributed, except for hospitalisation-to-death and hospitalisation-to-discharge which are both assumed to be log-normally distributed.
 
 
 ```{r}
