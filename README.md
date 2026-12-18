@@ -25,6 +25,10 @@ remotes::install_github("mrc-ide/monty", upgrade = FALSE)
 remotes::install_github("epic-ic/chronofix", upgrade = FALSE)
 ```
 
+## Getting started
+
+For a full walkthrough, including preparing your data, setting up the model and interpreting the results, see the [Guide to chronofix](https://epic-ic.github.io/chronofix/articles/chronofix.html).
+
 ## License
 
 MIT © Imperial College of Science, Technology and Medicine
