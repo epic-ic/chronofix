@@ -23,9 +23,7 @@
 ##' @export
 chronofix_plot_individual <- function(samples, id, min_window = 7,
                                       share_y_axis = FALSE) {
-  if (!inherits(samples, "chronofix_mcmc_samples")) {
-    cli::cli_abort("Expected 'samples' to be a 'chronofix_mcmc_samples' object")
-  }
+  assert_is(samples, "chronofix_mcmc_samples")
   
   id_col <- attr(samples$data, "id")
   group_col <- attr(samples$data, "group")

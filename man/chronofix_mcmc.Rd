@@ -13,18 +13,53 @@ chronofix_mcmc(
 )
 }
 \arguments{
-\item{data}{Observed data}
+\item{data}{A \code{chronofix_data} object as prepared using
+\link{chronofix_prepare_data}. Alternatively, a data.frame
+containing line list data with an \code{id} colum (containing unique individual
+identifiers), an optional \code{group} column (identifying the group for each
+individual if such groups exist) and the remaining columns featuring the
+dates of events in \code{"\%Y-\%m-\%d"} format (e.g. \code{"2015-06-21"}). If your
+data has a different column names for the id or group columns, or if it
+uses a different date format then your data should be prepared with
+\link{chronofix_prepare_data}.}
 
 \item{delay_map}{Delays information}
 
-\item{hyperparameters}{List of hyperparameters}
+\item{hyperparameters}{A \link{chronofix_hyperparameters} object which
+sets the hyperparameters of the prior distributions of the parameters}
 
-\item{initial}{Initial values}
+\item{initial}{A \link{chronofix_mcmc_initial} object which sets the
+initial values for the parameters}
 
-\item{control}{List of control parameters}
+\item{control}{A \link{chronofix_mcmc_control} object which controls
+how the MCMC is run}
 }
 \value{
-Output
+A \code{chronofix_mcmc_samples} object. This is a list containing:
+\itemize{
+\item \code{data}: the input \code{data}
+\item \code{delay_map}: the input \code{delay_map}
+\item \code{pars}: a 2d array with (named) rows representing fitted parameters and
+columns representing samples (after removal of burn-in, thinning and
+combining chains), such that \code{pars[i, j]} is the fitted
+estimate of the \code{i}th parameter from the \code{j}th sample
+\item \code{density}: a vector of the log-posterior densities where \code{density[j]} is
+the log-posterior density of the \code{j}th sample
+\item \code{augmented_data}: a list of two 3d arrays, \code{estimated_dates} and
+\code{error_indicators}. For the \code{i}th individual, \code{j}th event and \code{k}th
+sample, \code{estimated_dates[i, j, k]} is the estimated true date and
+\code{error_indicators[i, j, k]} is the error indicator (\code{TRUE} means the
+observed date is flagged as an error, \code{FALSE} means the observed date
+is flagged as correct, \code{NA} means the observed date is missing)
+\item \code{full_chains}: a \code{chronofix_mcmc_samples} object itself, in which \code{pars}
+is a 3d array where \code{pars[i, j, k]} is the fitted estimate of the \code{i}th
+parameter from the \code{j}th sample of the \code{k}th chain, and \code{density} is a 2d
+array such that \code{density[j, k]} is the posterior log-density of the \code{j}th
+sample from the \code{k}th chain. These are provided so that e.g. full-chain
+diagnostics can be calculated or traceplots or ranplots can be produced
+for the full chains. The \code{augmented_data} and \code{full_chain} objects
+within this are NULL.
+}
 }
 \description{
 Run MCMC

@@ -158,7 +158,12 @@ test_that("chronofix_plot_delays handles edge cases in group names gracefully", 
     ncol = 50, # 50 iter * 1 chain
     dimnames = list(param_names, NULL)
   )
-  mock_samples <- list(pars = mock_pars, delay_map = mock_delay_map)
+  
+  mock_data <- data.frame()
+  attr(mock_data, "group") <- "group"
+  
+  mock_samples <- list(pars = mock_pars, delay_map = mock_delay_map,
+                       data = mock_data)
   class(mock_samples) <- "chronofix_mcmc_samples"
   
   p <- chronofix_plot_delays(mock_samples, n_points = 10,
@@ -188,7 +193,12 @@ test_that("chronofix_plot_delays handles multiple groups in a single facet", {
     ncol = 50,
     dimnames = list(param_names, NULL)
   )
-  mock_samples <- list(pars = mock_pars, delay_map = mock_delay_map)
+  
+  mock_data <- data.frame()
+  attr(mock_data, "group") <- "group"
+  
+  mock_samples <- list(pars = mock_pars, delay_map = mock_delay_map,
+                       data = mock_data)
   class(mock_samples) <- "chronofix_mcmc_samples"
   
   p <- chronofix_plot_delays(mock_samples, n_points = 20,

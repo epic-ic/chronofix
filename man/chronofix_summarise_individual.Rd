@@ -13,7 +13,19 @@ by \code{chronofix_mcmc()}}
 \item{id}{The id of the individual to be summarised}
 }
 \value{
-A list
+A list summarising the posterior estimates for the given individual.
+The list will contain sublists named for each event relevant to the
+individual's group, with these sublists containing for that event for the
+given individual:
+\itemize{
+\item \code{observed}: the observed date in the date format used in your data.
+\item \code{prob_error}: the proportion of samples in which the observed date was
+flagged as an error. This will be \code{NA} if the observed date was missing.
+\item \code{estimated}: a data.frame with columns \verb{Estimated dates}, listing the
+unique possible estimated true dates in the posterior samples, and
+\verb{Posterior weight}, containing the posterior weights corresponding to each
+possible estimated true date
+}
 }
 \description{
 Summarise the estimated dates for an individual

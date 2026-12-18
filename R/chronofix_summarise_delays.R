@@ -18,9 +18,8 @@
 ##' @export
 chronofix_summarise_delays <- function(samples) {
   
-  if (!inherits(samples, "chronofix_mcmc_samples")) {
-    cli::cli_abort("Expected 'samples' to be a 'chronofix_mcmc_samples' object")
-  }
+  assert_is(samples, "chronofix_mcmc_samples")
+  has_groups <- !is.null(attr(samples$data, "group"))
   
   delay_map <- samples$delay_map
   
@@ -70,7 +69,7 @@ chronofix_summarise_delays <- function(samples) {
     
     row <- do.call(rbind, lapply(names(params), function(pname) {
       s <- params[[pname]]
-      data.frame(
+      df <- data.frame(
         Group = clean_group,
         Delay = delay_name,
         Distribution = dist_clean,
@@ -80,8 +79,12 @@ chronofix_summarise_delays <- function(samples) {
         Lower_95_CrI = s[1],
         Upper_95_CrI = s[3],
         row.names = NULL
-        )
-      }))
+      )
+      if (!has_groups) {
+        df$Group <- NULL
+      }
+      df
+    }))
     
     results_list[[i]] <- row
   }

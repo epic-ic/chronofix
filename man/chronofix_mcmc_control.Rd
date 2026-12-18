@@ -2,7 +2,7 @@
 % Please edit documentation in R/mcmc.R
 \name{chronofix_mcmc_control}
 \alias{chronofix_mcmc_control}
-\title{Create control parameters}
+\title{Setup control parameters}
 \usage{
 chronofix_mcmc_control(
   n_steps = 1000,
@@ -32,7 +32,10 @@ every\code{thinning_factor}'th step is retained}
 
 \item{parallel}{Logical, indicating whether or not to run chains in parallel}
 
-\item{n_workers}{Number of workers to use for parallelisation}
+\item{n_workers}{Number of workers to use for parallelisation when
+\code{parallel = TRUE}. Ideally should be a divisor of \code{n_chains} (optimally
+it should be equal to \code{n_chains}), but should not be more than the number
+of cores available on your computer.}
 
 \item{progress}{Optional logical, indicating if we should print a
 progress bar while running.  If \code{NULL}, we use the value of the
@@ -70,5 +73,5 @@ the data.}
 List of control parameters
 }
 \description{
-Create control parameters
+Setup control parameters for use with \link{chronofix_mcmc}
 }

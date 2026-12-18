@@ -2,7 +2,7 @@
 % Please edit documentation in R/mcmc.R
 \name{chronofix_mcmc_initial}
 \alias{chronofix_mcmc_initial}
-\title{Create initial parameter values}
+\title{Setup initial parameter values}
 \usage{
 chronofix_mcmc_initial(
   initial_delay_shape = 1,
@@ -28,8 +28,8 @@ log-scale of log-normal-distributed delays}
 \item{initial_prob_error}{The initial value for the probability of error}
 }
 \value{
-List of initial parameter values
+A \code{chronofix_mcmc_initial} object
 }
 \description{
-Create initial parameter values
+Setup initial parameter values for use with \link{chronofix_mcmc}
 }

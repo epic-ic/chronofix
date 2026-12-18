@@ -2,7 +2,7 @@
 % Please edit documentation in R/model.R
 \name{chronofix_hyperparameters}
 \alias{chronofix_hyperparameters}
-\title{Create hyperparameters}
+\title{Setup hyperparameters for use with \link{chronofix_mcmc}}
 \usage{
 chronofix_hyperparameters(
   prob_error_shape1 = 1,
@@ -53,8 +53,8 @@ prior distribution for the precision on the log-scale of a
 log-normal-distributed delay}
 }
 \value{
-List of hyperparameters
+A \code{chronofix_hyperparameters} object
 }
 \description{
-Create hyperparameters
+Setup hyperparameters
 }

@@ -188,3 +188,25 @@ test_that("chronofix_mcmc_control validates mcmc steps correctly", {
     chronofix_mcmc_control(n_steps = 1000, burnin = 0, thinning_factor = 3),
     "'thinning_factor' must be a divisor")
 })
+
+
+test_that("chronofix_mcmc requires correct inputs", {
+  set.seed(1)
+  toy <- toy_data()
+  data <- toy$data$observed_data
+  delay_map <- toy$delay_map
+  
+  hyperparameters <- chronofix_hyperparameters()
+  initial <- chronofix_mcmc_initial()
+  control <- chronofix_mcmc_control(n_steps = 50, n_chains = 3)
+  
+  expect_error(chronofix_mcmc(data, delay_map, NULL, initial, control),
+               paste("Expected 'hyperparameters' to be a", 
+                     "'chronofix_hyperparameters' object"))
+  expect_error(chronofix_mcmc(data, delay_map, hyperparameters, NULL, control),
+               paste("Expected 'initial' to be a", 
+                     "'chronofix_mcmc_initial' object"))
+  expect_error(chronofix_mcmc(data, delay_map, hyperparameters, initial, NULL),
+               paste("Expected 'control' to be a", 
+                     "'chronofix_mcmc_control' object"))
+})

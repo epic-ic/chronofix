@@ -122,14 +122,14 @@ update_gamma_shape_parameters <- function(mean, delay_values, hyperparameters) {
   A <- a0 + n / 2
   B <- b0 + T
   
-  M <- 10
-  eps <- 1e-8
+  max_iterations <- 10
+  tol <- 1e-8
   
-  for (i in seq_len(M)) {
+  for (i in seq_len(max_iterations)) {
     a <- A / B
     A <- a0 - n * a + n * a^2 * trigamma(a)
     B <- b0 + (A - a0) / a - n * log(a) + n * digamma(a) + T
-    if (abs(a / (A / B) - 1) < eps || i == M) {
+    if (abs(a / (A / B) - 1) < tol || i == max_iterations) {
       return(list(shape = A,
                   rate = B))
     }

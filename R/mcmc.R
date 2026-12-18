@@ -2,17 +2,56 @@
 ##'
 ##' @title Run MCMC
 ##'
-##' @param data Observed data
+##' @param data A `chronofix_data` object as prepared using
+##'    [chronofix::chronofix_prepare_data]. Alternatively, a data.frame
+##'    containing line list data with an `id` colum (containing unique individual
+##'    identifiers), an optional `group` column (identifying the group for each
+##'    individual if such groups exist) and the remaining columns featuring the
+##'    dates of events in `"%Y-%m-%d"` format (e.g. `"2015-06-21"`). If your 
+##'    data has a different column names for the id or group columns, or if it
+##'    uses a different date format then your data should be prepared with
+##'    [chronofix::chronofix_prepare_data].
 ##'
 ##' @param delay_map Delays information
 ##' 
-##' @param hyperparameters List of hyperparameters
+##' @param hyperparameters A [chronofix::chronofix_hyperparameters] object which
+##'   sets the hyperparameters of the prior distributions of the parameters
 ##'
-##' @param initial Initial values
+##' @param initial A [chronofix::chronofix_mcmc_initial] object which sets the
+##'   initial values for the parameters
 ##' 
-##' @param control List of control parameters
+##' @param control A [chronofix::chronofix_mcmc_control] object which controls
+##'   how the MCMC is run
 ##'
-##' @return Output
+##' @return A `chronofix_mcmc_samples` object. This is a list containing:
+##' 
+##'  * `data`: the input `data`
+##'  
+##'  * `delay_map`: the input `delay_map`
+##'   
+##'  * `pars`: a 2d array with (named) rows representing fitted parameters and
+##'    columns representing samples (after removal of burn-in, thinning and
+##'    combining chains), such that `pars[i, j]` is the fitted 
+##'    estimate of the `i`th parameter from the `j`th sample
+##'
+##' * `density`: a vector of the log-posterior densities where `density[j]` is
+##'   the log-posterior density of the `j`th sample
+##'
+##' * `augmented_data`: a list of two 3d arrays, `estimated_dates` and
+##'   `error_indicators`. For the `i`th individual, `j`th event and `k`th 
+##'   sample, `estimated_dates[i, j, k]` is the estimated true date and 
+##'   `error_indicators[i, j, k]` is the error indicator (`TRUE` means the 
+##'   observed date is flagged as an error, `FALSE` means the observed date
+##'   is flagged as correct, `NA` means the observed date is missing)
+##'   
+##' * `full_chains`: a `chronofix_mcmc_samples` object itself, in which `pars`
+##'   is a 3d array where `pars[i, j, k]` is the fitted estimate of the `i`th
+##'   parameter from the `j`th sample of the `k`th chain, and `density` is a 2d
+##'   array such that `density[j, k]` is the posterior log-density of the `j`th
+##'   sample from the `k`th chain. These are provided so that e.g. full-chain
+##'   diagnostics can be calculated or traceplots or ranplots can be produced
+##'   for the full chains. The `augmented_data` and `full_chain` objects
+##'   within this are NULL.
 ##'
 ##' @export
 chronofix_mcmc <- function(data,
@@ -20,6 +59,10 @@ chronofix_mcmc <- function(data,
                            hyperparameters = chronofix_hyperparameters(),
                            initial = chronofix_mcmc_initial(),
                            control = chronofix_mcmc_control()) {
+  
+  assert_is(hyperparameters, "chronofix_hyperparameters")
+  assert_is(initial, "chronofix_mcmc_initial")
+  assert_is(control, "chronofix_mcmc_control")
   
   data <- chronofix_prepare_data(data)
   
@@ -35,14 +78,14 @@ chronofix_mcmc <- function(data,
   
   runner <- if (control$parallel) 
     runner_callr(control$n_workers, control$progress) else
-    runner_serial(control$progress)
+      runner_serial(control$progress)
   res <- runner$run(pars, model, control, rng)
   
   samples <- combine_chains(res, data, delay_map)
   
   samples <- flatten_chains(samples)
   
-  ## Unpack augmented data
+  ## Add row names to the augmented data
   id <- attr(data, "id")
   group <- attr(data, "group")
   rownames(samples$augmented_data$estimated_dates) <- data[[id]]
@@ -56,9 +99,9 @@ chronofix_mcmc <- function(data,
   
 }
 
-##' Create control parameters
+##' Setup control parameters for use with [chronofix_mcmc]
 ##'
-##' @title Create control parameters
+##' @title Setup control parameters
 ##'
 ##' @param n_steps The number of steps to run in each MCMC chain
 ##' 
@@ -72,7 +115,10 @@ chronofix_mcmc <- function(data,
 ##' 
 ##' @param parallel Logical, indicating whether or not to run chains in parallel
 ##'
-##' @param n_workers Number of workers to use for parallelisation
+##' @param n_workers Number of workers to use for parallelisation when 
+##'   `parallel = TRUE`. Ideally should be a divisor of `n_chains` (optimally 
+##'   it should be equal to `n_chains`), but should not be more than the number
+##'   of cores available on your computer.
 ##' 
 ##' @param progress Optional logical, indicating if we should print a
 ##'   progress bar while running.  If `NULL`, we use the value of the
@@ -83,7 +129,6 @@ chronofix_mcmc <- function(data,
 ##'   `simple` (a very simple text-mode progress indicator designed to
 ##'   play nicely with logging; it does not use special codes to clear
 ##'   the line).
-##'
 ##'
 ##' @param lower_quantile Lower quantile used for initialisation of true dates
 ##' 
@@ -125,18 +170,22 @@ chronofix_mcmc_control <- function(n_steps = 1000,
   
   validate_mcmc_steps(n_steps, burnin, thinning_factor)
   
-  list(n_steps = n_steps,
-       burnin = burnin,
-       thinning_factor = thinning_factor,
-       n_chains = n_chains,
-       parallel = parallel,
-       n_workers = n_workers,
-       progress = progress,
-       lower_quantile = lower_quantile,
-       upper_quantile = upper_quantile,
-       earliest_possible_date = earliest_possible_date,
-       latest_possible_date = latest_possible_date,
-       date_buffer = date_buffer)
+  control <- list(n_steps = n_steps,
+                  burnin = burnin,
+                  thinning_factor = thinning_factor,
+                  n_chains = n_chains,
+                  parallel = parallel,
+                  n_workers = n_workers,
+                  progress = progress,
+                  lower_quantile = lower_quantile,
+                  upper_quantile = upper_quantile,
+                  earliest_possible_date = earliest_possible_date,
+                  latest_possible_date = latest_possible_date,
+                  date_buffer = date_buffer)
+  
+  class(control) <- "chronofix_mcmc_control"
+  control
+  
 }
 
 
@@ -156,9 +205,9 @@ validate_mcmc_steps <- function(n_steps, burnin, thinning_factor,
   }
 }
 
-##' Create initial parameter values
+##' Setup initial parameter values for use with [chronofix_mcmc]
 ##'
-##' @title Create initial parameter values
+##' @title Setup initial parameter values
 ##'
 ##' @param initial_delay_shape The initial value for the shape parameter of
 ##'   gamma-distributed delays
@@ -174,7 +223,7 @@ validate_mcmc_steps <- function(n_steps, burnin, thinning_factor,
 ##'
 ##' @param initial_prob_error The initial value for the probability of error  
 ##' 
-##' @return List of initial parameter values
+##' @return A `chronofix_mcmc_initial` object
 ##'
 ##' @export
 chronofix_mcmc_initial <- function(initial_delay_shape = 1,
@@ -183,11 +232,14 @@ chronofix_mcmc_initial <- function(initial_delay_shape = 1,
                                    initial_delay_precisionlog = 1,
                                    initial_prob_error = 0.1) {
   
-  list(initial_delay_shape = initial_delay_shape,
-       initial_delay_mean = initial_delay_mean,
-       initial_delay_meanlog = initial_delay_meanlog,
-       initial_delay_precisionlog = initial_delay_precisionlog,
-       initial_prob_error = initial_prob_error)
+  initial <- list(initial_delay_shape = initial_delay_shape,
+                  initial_delay_mean = initial_delay_mean,
+                  initial_delay_meanlog = initial_delay_meanlog,
+                  initial_delay_precisionlog = initial_delay_precisionlog,
+                  initial_prob_error = initial_prob_error)
+  
+  class(initial) <- "chronofix_mcmc_initial"
+  initial
 }
 
 

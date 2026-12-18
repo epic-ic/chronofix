@@ -68,9 +68,6 @@ update_estimated_dates1 <- function(date, i_group, augmented_data,
   
   group_size <- length(i_group)
   i_update <- i_group
-  if (length(i_update) == 0) {
-    return(augmented_data)
-  }
   
   sampling_order <- 
     lapply(i_update, 
