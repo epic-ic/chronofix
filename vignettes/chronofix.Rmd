@@ -64,6 +64,7 @@ A typical analysis has the following steps, which this vignette will work throug
 
 ```{r setup}
 library(chronofix)
+set.seed(1)
 ```
 
 # 1. Prepare the line list
