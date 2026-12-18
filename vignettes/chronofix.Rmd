@@ -338,11 +338,28 @@ By default, all panels share the same x-axis so that delays can be compared dire
 chronofix_plot_delays(samples, select_delay = "onset to report", plot_style = "spaghetti")
 ```
 
-## Corrected line list
+## Reconstructed line list
+
+`chronofix_linelist()` produces a reconstructed line list, saved as an xlsx (default) or csv file. In it:
+
+* missing dates are filled in with their most likely true date
+* dates very likely to be wrong (posterior probability of error of at least 0.95) are replaced with their most likely true date
+* dates that may be wrong are left unchanged but highlighted (possible error: 0.05–0.5; likely error: 0.5–0.95)
+
+These thresholds can be changed with `error_thresholds`.
 
 ```{r, eval = FALSE}
-chronofix_linelist(samples, filename = "corrected_linelist.xlsx")
+chronofix_linelist(samples, filename = "reconstructed_linelist.xlsx")
 ```
+
+In the xlsx file, cells are colour coded by status (e.g. missing, possible error, likely error or highly likely error), and a "Legend" sheet explains the colours (colour coding is not available in csv files).
+
+There are two other optional arguments:
+
+* `show_p_error = TRUE` shows the posterior probability of error for each recorded date in additional columns (hidden by default).
+* `observed_dates_tab = TRUE` adds an "Observed Dates" sheet to xlsx files containing the original recorded dates, for comparison.
+
+The function also returns the reconstructed line list as a data frame, if you want to work with it in R.
 
 ## Results for an individual
 
