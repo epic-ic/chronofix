@@ -308,12 +308,28 @@ knitr::kable(delay_summary)
 
 ### Plotting the estimated delay distributions
 
-```{r, fig.width = 8, fig.height = 9.5, fig.align='center', out.width = "80%"}
+`chronofix_plot_delays()` plots the estimated distribution of each delay. By default, panels are arranged in rows according to the groups or combination of groups that each delay applies to, as specified in the `group` column of the delay map. Set `facet_by_group = FALSE` to show all delays in a single grid instead.
+
+In each panel, the dashed line is the posterior predictive density: the delay distribution averaged over the posterior samples, which represents our best estimate of the distribution of delays. Uncertainty around this can be shown in two ways.
+
+With `plot_style = "ribbon"` (the default), the shaded area shows the pointwise 95% credible interval of the density:
+
+```{r, fig.width = 9, fig.height = 9.5, fig.align='center', out.width = "85%"}
 chronofix_plot_delays(samples, plot_style = "ribbon")
 ```
 
-```{r, fig.width = 8, fig.height = 9.5, fig.align='center', out.width = "80%"}
+With `plot_style = "spaghetti"`, each faint line is the delay distribution from a single posterior sample:
+
+```{r, fig.width = 9, fig.height = 9.5, fig.align='center', out.width = "85%"}
 chronofix_plot_delays(samples, plot_style = "spaghetti")
+```
+
+Wider ribbons, or more spread-out lines, indicate greater uncertainty, for example for delays in groups with fewer individuals.
+
+By default, all panels share the same x-axis so that delays can be compared directly. If you would prefer that each panel has its own scale, set `share_x_axis = FALSE`. To plot only some delays or groups, use `select_delay` (e.g. `select_delay = "onset to hospitalisation"`) or `select_group` (e.g. `select_group = "hospitalised-alive"`).
+
+```{r, fig.width = 6, fig.height = 5.5, fig.align='center', out.width = "50%"}
+chronofix_plot_delays(samples, select_delay = "onset to report", plot_style = "spaghetti")
 ```
 
 ## Corrected line list
