@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">chronofix</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -15,9 +15,11 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/chronofix.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/epic-ic/chronofix/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -27,7 +29,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Run MCMC</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/epic-ic/chronofix/blob/main/R/mcmc.R" class="external-link"><code>R/mcmc.R</code></a></small>
       <div class="d-none name"><code>chronofix_mcmc.Rd</code></div>
     </div>
 
@@ -51,7 +53,15 @@
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>Observed data</p></dd>
+<dd><p>A <code>chronofix_data</code> object as prepared using
+<a href="chronofix_prepare_data.html">chronofix_prepare_data</a>. Alternatively, a data.frame
+containing line list data with an <code>id</code> colum (containing unique individual
+identifiers), an optional <code>group</code> column (identifying the group for each
+individual if such groups exist) and the remaining columns featuring the
+dates of events in <code>"%Y-%m-%d"</code> format (e.g. <code>"2015-06-21"</code>). If your
+data has a different column names for the id or group columns, or if it
+uses a different date format then your data should be prepared with
+<a href="chronofix_prepare_data.html">chronofix_prepare_data</a>.</p></dd>
 
 
 <dt id="arg-delay-map">delay_map<a class="anchor" aria-label="anchor" href="#arg-delay-map"></a></dt>
@@ -59,21 +69,45 @@
 
 
 <dt id="arg-hyperparameters">hyperparameters<a class="anchor" aria-label="anchor" href="#arg-hyperparameters"></a></dt>
-<dd><p>List of hyperparameters</p></dd>
+<dd><p>A <a href="chronofix_hyperparameters.html">chronofix_hyperparameters</a> object which
+sets the hyperparameters of the prior distributions of the parameters</p></dd>
 
 
 <dt id="arg-initial">initial<a class="anchor" aria-label="anchor" href="#arg-initial"></a></dt>
-<dd><p>Initial values</p></dd>
+<dd><p>A <a href="chronofix_mcmc_initial.html">chronofix_mcmc_initial</a> object which sets the
+initial values for the parameters</p></dd>
 
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
-<dd><p>List of control parameters</p></dd>
+<dd><p>A <a href="chronofix_mcmc_control.html">chronofix_mcmc_control</a> object which controls
+how the MCMC is run</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Output</p>
-    </div>
+    <p>A <code>chronofix_mcmc_samples</code> object. This is a list containing:</p><ul><li><p><code>data</code>: the input <code>data</code></p></li>
+<li><p><code>delay_map</code>: the input <code>delay_map</code></p></li>
+<li><p><code>pars</code>: a 2d array with (named) rows representing fitted parameters and
+columns representing samples (after removal of burn-in, thinning and
+combining chains), such that <code>pars[i, j]</code> is the fitted
+estimate of the <code>i</code>th parameter from the <code>j</code>th sample</p></li>
+<li><p><code>density</code>: a vector of the log-posterior densities where <code>density[j]</code> is
+the log-posterior density of the <code>j</code>th sample</p></li>
+<li><p><code>augmented_data</code>: a list of two 3d arrays, <code>estimated_dates</code> and
+<code>error_indicators</code>. For the <code>i</code>th individual, <code>j</code>th event and <code>k</code>th
+sample, <code>estimated_dates[i, j, k]</code> is the estimated true date and
+<code>error_indicators[i, j, k]</code> is the error indicator (<code>TRUE</code> means the
+observed date is flagged as an error, <code>FALSE</code> means the observed date
+is flagged as correct, <code>NA</code> means the observed date is missing)</p></li>
+<li><p><code>full_chains</code>: a <code>chronofix_mcmc_samples</code> object itself, in which <code>pars</code>
+is a 3d array where <code>pars[i, j, k]</code> is the fitted estimate of the <code>i</code>th
+parameter from the <code>j</code>th sample of the <code>k</code>th chain, and <code>density</code> is a 2d
+array such that <code>density[j, k]</code> is the posterior log-density of the <code>j</code>th
+sample from the <code>k</code>th chain. These are provided so that e.g. full-chain
+diagnostics can be calculated or traceplots or ranplots can be produced
+for the full chains. The <code>augmented_data</code> and <code>full_chain</code> objects
+within this are NULL.</p></li>
+</ul></div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

@@ -1,6 +1,7 @@
-# Create control parameters
+# Setup control parameters
 
-Create control parameters
+Setup control parameters for use with
+[chronofix_mcmc](https://epic-ic.github.io/chronofix/reference/chronofix_mcmc.md)
 
 ## Usage
 
@@ -47,7 +48,10 @@ chronofix_mcmc_control(
 
 - n_workers:
 
-  Number of workers to use for parallelisation
+  Number of workers to use for parallelisation when `parallel = TRUE`.
+  Ideally should be a divisor of `n_chains` (optimally it should be
+  equal to `n_chains`), but should not be more than the number of cores
+  available on your computer.
 
 - progress:
 

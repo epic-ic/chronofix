@@ -10,11 +10,11 @@
 - [`chronofix_mcmc()`](https://epic-ic.github.io/chronofix/reference/chronofix_mcmc.md)
   : Run MCMC
 - [`chronofix_mcmc_control()`](https://epic-ic.github.io/chronofix/reference/chronofix_mcmc_control.md)
-  : Create control parameters
+  : Setup control parameters
 - [`chronofix_mcmc_initial()`](https://epic-ic.github.io/chronofix/reference/chronofix_mcmc_initial.md)
-  : Create initial parameter values
+  : Setup initial parameter values
 - [`chronofix_hyperparameters()`](https://epic-ic.github.io/chronofix/reference/chronofix_hyperparameters.md)
-  : Create hyperparameters
+  : Setup hyperparameters for use with chronofix_mcmc
 
 ## Post-processing
 

@@ -1,6 +1,6 @@
-# Create hyperparameters
+# Setup hyperparameters for use with [chronofix_mcmc](https://epic-ic.github.io/chronofix/reference/chronofix_mcmc.md)
 
-Create hyperparameters
+Setup hyperparameters
 
 ## Usage
 
@@ -73,4 +73,4 @@ chronofix_hyperparameters(
 
 ## Value
 
-List of hyperparameters
+A `chronofix_hyperparameters` object

@@ -1,6 +1,7 @@
-# Create initial parameter values
+# Setup initial parameter values
 
-Create initial parameter values
+Setup initial parameter values for use with
+[chronofix_mcmc](https://epic-ic.github.io/chronofix/reference/chronofix_mcmc.md)
 
 ## Usage
 
@@ -40,4 +41,4 @@ chronofix_mcmc_initial(
 
 ## Value
 
-List of initial parameter values
+A `chronofix_mcmc_initial` object

@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">chronofix</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -30,12 +30,14 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="articles/chronofix.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/epic-ic/chronofix/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -44,11 +46,46 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="chronofix">chronofix<a class="anchor" aria-label="anchor" href="#chronofix"></a>
+<div class="page-header"><h1 id="chronofix-">chronofix <a href="https://github.com/epic-ic/chronofix" class="external-link"><img src="reference/figures/hex-chronofix.png" align="right" width="150" style="padding: 20px;"></a>
+<a class="anchor" aria-label="anchor" href="#chronofix-"></a>
 </h1></div>
-<p><a href="https://github.com/mrc-ide/chronofix" class="external-link"><img src="reference/figures/hex-chronofix.png" align="right" width="150" style="padding: 20px;"></a></p>
+<!-- badges: start -->
+
+<p><code>chronofix</code> is a tool for joint estimation of multiple (epidemiological) delays from line list data, while identifying erroneous dates and inferring missing or erroneous dates, under a Bayesian framework.</p>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<p>Please install from our <a href="https://epic-ic.r-universe.dev/" class="external-link">r-universe</a>. <code>chronofix</code> uses random number generation from the <code>monty</code> package so you will need that installed too.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"chronofix"</span>, <span class="st">"monty"</span><span class="op">)</span>,</span>
+<span>                 repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://epic-ic.r-universe.dev"</span>,</span>
+<span>                           <span class="st">"https://mrc-ide.r-universe.dev"</span>,</span>
+<span>                           <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>If you prefer, you can install from GitHub with <code>remotes</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"mrc-ide/monty"</span>, upgrade <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"epic-ic/chronofix"</span>, upgrade <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 </div>
-  </main><aside class="col-md-3"><div class="license">
+<div class="section level2">
+<h2 id="getting-started">Getting started<a class="anchor" aria-label="anchor" href="#getting-started"></a>
+</h2>
+<p>For a full walkthrough, including preparing your data, setting up the model and interpreting the results, see the <a href="https://epic-ic.github.io/chronofix/articles/chronofix.html">Guide to chronofix</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
+</h2>
+<p>MIT © Imperial College of Science, Technology and Medicine</p>
+</div>
+</div>
+  </main><aside class="col-md-3"><div class="links">
+<h2 data-toc-skip>Links</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/epic-ic/chronofix/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/epic-ic/chronofix/issues" class="external-link">Report a bug</a></li>
+</ul>
+</div>
+
+<div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
 <li><a href="LICENSE.html">Full license</a></li>
@@ -72,7 +109,13 @@
 </ul>
 </div>
 
-
+<div class="dev-status">
+<h2 data-toc-skip>Dev status</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/epic-ic/chronofix/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/epic-ic/chronofix/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="R-CMD-check"></a></li>
+<li><a href="https://codecov.io/github/epic-ic/chronofix?branch=main" class="external-link"><img src="https://codecov.io/github/epic-ic/chronofix/coverage.svg?branch=main" alt="codecov.io"></a></li>
+</ul>
+</div>
 
   </aside>
 </div>
