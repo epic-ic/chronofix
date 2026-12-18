@@ -291,6 +291,12 @@ coda::effectiveSize(samples_mcmc_list)
 
 ## Delay estimates
 
+To produce posterior summary statistics of the parameters of the delay distributions, the `chronofix_summarise_delays function` produces a data frame with rows for the mean and CV (coefficient of variation) for each delay and additionally rows for native distribution parameters: shape and scale for gamma-distributed delays or meanlog and sdlog for log-normally-distributed delays. For each parameter the summary statistics are:
+
+* `Posterior_Mean`
+* `Posterior_Median`
+* `Lower_95_CrI` and `Upper_95_CrI`: the lower and upper bounds of the 95% credible interval
+
 ::: {style="overflow-x: auto; white-space: nowrap;"}
 ```{r}
 delay_summary <- chronofix_summarise_delays(samples)
