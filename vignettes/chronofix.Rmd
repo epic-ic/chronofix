@@ -279,7 +279,9 @@ bayesplot::mcmc_trace(full_chains_df, n_warmup = control$burnin)
 bayesplot::mcmc_rank_overlay(samples_df)
 ```
 
-If you prefer to use the `coda` package you can use `coda::as.mcmc.list` to convert to an `mcmc.list` object.
+Trace plots should look like overlapping, well-mixed chains, and rank plots for the different chains should overlap and be roughly flat. If not, run the chains for longer.
+
+If you prefer to use the `coda` package you can use `coda::as.mcmc.list` to convert to an `mcmc.list` object. For example, `coda::effectiveSize()` gives the effective sample size of each parameter, where larger values are better.
 
 ```{r}
 samples_mcmc_list <- coda::as.mcmc.list(samples)
