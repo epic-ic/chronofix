@@ -394,7 +394,7 @@ In this case, the setup is simplified. We illustrate this using new example line
 
 ```{r}
 data_no_groups <- read.csv("example_data_no_groups.csv")
-head(data, 10)
+head(data_no_groups, 10)
 ```
 
 Likewise the delay map does not have a group column either.
