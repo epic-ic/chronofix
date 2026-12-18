@@ -316,9 +316,17 @@ chronofix_linelist(samples, filename = "corrected_linelist.xlsx")
 
 ## Results for an individual
 
+You may want to take a closer look at the posterior estimated date distributions for a given individual. This can be done using `chronofix_summarise_individual`, using the unique `id` for the individual that you want to summarise. This outputs a list, containing sublists for each event relevant to the given individual's group, these sublists contain:
+
+* `observed`: the observed date of that event for the individual.
+* `prob_error`: the proportion of samples in which the observed date was flagged as an error. This will be `NA` if the observed date was missing.
+* `estimated`: a data.frame listing the unique possible `Estimated dates` in the posterior samples, and the corresponding `Posterior weight`.
+
 ```{r}
 chronofix_summarise_individual(samples, id = 5)
 ```
+
+Alternatively this information can be plotted with `chronofix_plot_individual`.
 
 ```{r, fig.width = 8, fig.height = 7, out.width = "90%"}
 chronofix_plot_individual(samples, id = 5)
@@ -379,14 +387,14 @@ It is possible that your line list data does not have groups, such that for all 
 In this case, the setup is simplified. We illustrate this using new example line list data, where essentially all individuals have the same events and DAG as the "hospitalised-alive" group above. Note that the `data` does not have a `group` column.
 
 ```{r}
-data <- read.csv("example_data_no_groups.csv")
+data_no_groups <- read.csv("example_data_no_groups.csv")
 head(data, 10)
 ```
 
 Likewise the delay map does not have a group column either.
 
 ```{r}
-delay_map <- data.frame(
+delay_map_no_groups <- data.frame(
   from = c("onset", "onset", "hospitalisation"),
   to = c("report", "hospitalisation", "discharge"),
   distribution = c("gamma", "gamma", "log-normal")
@@ -396,7 +404,7 @@ delay_map <- data.frame(
 Otherwise there is no difference in the setup resulting from the lack of groups in the line list data.
 
 ```{r, echo = TRUE, message = FALSE, eval = FALSE}
-samples <- chronofix_mcmc(data, delay_map, 
+samples <- chronofix_mcmc(data_no_groups, delay_map_no_groups, 
                           hyperparameters = hyperparameters,
                           initial = initial,
                           control = control)
