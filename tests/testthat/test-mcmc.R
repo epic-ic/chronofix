@@ -74,21 +74,21 @@ test_that("Can run mcmc with progress bar", {
   initial <- chronofix_mcmc_initial()
   
   set.seed(1)
-  control <- chronofix_mcmc_control(n_steps = 50, n_chains = 2,
+  control <- chronofix_mcmc_control(n_steps = 50, n_chains = 4,
                                     progress = "fancy")
   
   res <- evaluate_promise(
     chronofix_mcmc(data, delay_map, hyperparameters, initial, control))
-  expect_match(res$messages, "Sampled 100 steps across 2 chains in",
+  expect_match(res$messages, "Sampled 200 steps across 4 chains in",
                all = FALSE)
   
   set.seed(1)
-  control <- chronofix_mcmc_control(n_steps = 50, n_chains = 2,
+  control <- chronofix_mcmc_control(n_steps = 50, n_chains = 4,
                                     parallel = TRUE, n_workers = 2,
                                     progress = "fancy")
   res <- evaluate_promise(
     chronofix_mcmc(data, delay_map, hyperparameters, initial, control))
-  expect_match(res$messages, "Sampled 100 steps across 2 chains in",
+  expect_match(res$messages, "Sampled 200 steps across 4 chains in",
                all = FALSE)
 })
 
